@@ -23,6 +23,7 @@ The dialogue file currently contains 133 hand-authored Russian and English instr
 Validation files remain separate:
 - `data/val.txt`
 - `data/validation_subjects_ru_en.txt`
+- `data/validation_dialogues_ru_en.jsonl`
 
 Do not put validation data into the training list. The current validation set is small and should be expanded with independently authored examples before drawing strong conclusions about generalization.
 
