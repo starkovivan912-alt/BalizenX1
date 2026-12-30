@@ -92,6 +92,22 @@ def get_dialogue_batch(
 
 
 @torch.no_grad()
+def estimate_dialogue_loss(
+    model: BalizenX1, dialogues: list[dict[str, str]], tokenizer: BPETokenizer,
+    batch_size: int, block_size: int, device: torch.device, eval_batches: int,
+) -> float:
+    model.eval()
+    losses = []
+    for _ in range(eval_batches):
+        x, y = get_dialogue_batch(dialogues, tokenizer, batch_size, block_size, device)
+        _, loss = model(x, y)
+        assert loss is not None
+        losses.append(loss.item())
+    model.train()
+    return sum(losses) / len(losses)
+
+
+@torch.no_grad()
 def estimate_loss(
     model: BalizenX1, train_tokens: torch.Tensor, val_tokens: torch.Tensor,
     batch_size: int, block_size: int, device: torch.device, eval_batches: int,
@@ -124,6 +140,8 @@ def main() -> None:
     val_texts = load_texts(config["data"]["val_path"])
     dialogue_path = config["data"].get("dialogue_path")
     dialogues = load_dialogues(dialogue_path) if dialogue_path else []
+    dialogue_val_path = config["data"].get("dialogue_val_path")
+    dialogue_val = load_dialogues(dialogue_val_path) if dialogue_val_path else []
     tokenizer_texts = train_texts + [
         render_dialogue(row["prompt"], row["response"]) for row in dialogues
     ]
@@ -172,7 +190,7 @@ def main() -> None:
     print(f"Tokenizer: byte-level BPE, vocabulary {tokenizer.vocab_size}")
     print(f"Context: {block_size} tokens")
     print(f"Train tokens: {train_tokens.numel():,}; validation tokens: {val_tokens.numel():,}")
-    print(f"Instruction examples: {len(dialogues)}")
+    print(f"Instruction examples: {len(dialogues)}; held-out dialogue examples: {len(dialogue_val)}")
 
     for step in range(1, max_steps + 1):
         model.train()
@@ -192,10 +210,18 @@ def main() -> None:
                 model, train_tokens, val_tokens, batch_size,
                 block_size, device, int(train_cfg["eval_batches"]),
             )
+            dialogue_val_loss = None
+            if dialogue_val:
+                dialogue_val_loss = estimate_dialogue_loss(
+                    model, dialogue_val, tokenizer, batch_size,
+                    block_size, device, int(train_cfg["eval_batches"]),
+                )
+            score = dialogue_val_loss if dialogue_val_loss is not None else metrics["val"]
+            extra = f" | dialogue val loss {dialogue_val_loss:.4f}" if dialogue_val_loss is not None else ""
             print(
                 f"step {step}/{max_steps} | train loss {metrics['train']:.4f} | "
                 f"val loss {metrics['val']:.4f} | "
-                f"val perplexity {math.exp(min(metrics['val'], 20)):.2f}"
+                f"val perplexity {math.exp(min(metrics['val'], 20)):.2f}{extra}"
             )
             checkpoint = {
                 "model_config": model_cfg,
@@ -203,10 +229,11 @@ def main() -> None:
                 "tokenizer_state": tokenizer.to_state(),
                 "step": step,
                 "validation_loss": metrics["val"],
+                "validation_dialogue_loss": dialogue_val_loss,
             }
             torch.save(checkpoint, checkpoint_dir / "latest.pt")
-            if metrics["val"] < best_val:
-                best_val = metrics["val"]
+            if score < best_val:
+                best_val = score
                 torch.save(checkpoint, checkpoint_dir / "best.pt")
 
 
