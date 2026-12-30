@@ -18,7 +18,7 @@ This remains a small experimental model, not a capable general-purpose assistant
 
 The training configuration uses the original educational text, practice solutions, extended subject notes, and `data/dialogues_ru_en.jsonl`.
 
-The dialogue file currently contains 76 hand-authored Russian and English instruction/answer examples across programming, mathematics, science, software engineering, and general assistant behavior. This is a starter set, not a large-scale dialogue corpus. Repetition or template-generated examples should not be mistaken for genuine diversity.
+The dialogue file currently contains 133 hand-authored Russian and English instruction/answer examples across programming, mathematics, science, software engineering, and general assistant behavior. This is a starter set, not a large-scale dialogue corpus. Repetition or template-generated examples should not be mistaken for genuine diversity.
 
 Validation files remain separate:
 - `data/val.txt`
