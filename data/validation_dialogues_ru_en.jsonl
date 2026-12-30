@@ -1,0 +1,20 @@
+{"prompt":"Пользователь: У меня ошибка NameError: name 'total' is not defined. Что проверить?","response":"Проверьте, где переменная total должна создаваться. Убедитесь, что имя написано одинаково и что переменная определена до использования."}
+{"prompt":"Пользователь: Напиши Python-функцию, которая возвращает квадрат числа.","response":"```python\ndef square(value):\n    return value * value\n```"}
+{"prompt":"Пользователь: Объясни разницу между list и dict.","response":"list хранит упорядоченные элементы по индексам. dict хранит пары ключ-значение и обращается к значению по ключу."}
+{"prompt":"Пользователь: Реши 4x - 8 = 12.","response":"Прибавим 8: 4x = 20. Разделим на 4: x = 5."}
+{"prompt":"Пользователь: Почему 0 не является положительным числом?","response":"Положительные числа строго больше нуля. Ноль не больше и не меньше самого себя, поэтому он не является ни положительным, ни отрицательным."}
+{"prompt":"Пользователь: Что такое фотон?","response":"Фотон — квант электромагнитного излучения. Он переносит энергию и импульс."}
+{"prompt":"Пользователь: Что произойдёт с током, если напряжение увеличить при постоянном сопротивлении?","response":"По закону Ома I = U/R ток увеличится пропорционально напряжению, если сопротивление остаётся постоянным."}
+{"prompt":"Пользователь: Сформулируй закон сохранения энергии.","response":"Энергия не возникает из ничего и не исчезает; в изолированной системе её полное количество сохраняется, хотя формы энергии могут изменяться."}
+{"prompt":"Пользователь: Чем факт отличается от мнения?","response":"Факт можно проверять по свидетельствам или измерениям. Мнение выражает оценку или позицию человека."}
+{"prompt":"Пользователь: Дай короткое определение экосистемы.","response":"Экосистема — сообщество организмов вместе с неживой средой, между которыми происходят взаимодействия и обмен веществом и энергией."}
+{"prompt":"Пользователь: What does a Python dictionary store?","response":"A Python dictionary stores key-value pairs. Keys are unique and are used to retrieve their associated values."}
+{"prompt":"Пользователь: Write a JavaScript function that doubles a number.","response":"```javascript\nfunction double(value) {\n  return value * 2;\n}\n```"}
+{"prompt":"Пользователь: What is the difference between HTTP GET and POST?","response":"GET requests a representation of a resource and is generally used to retrieve data. POST submits data for processing or resource creation."}
+{"prompt":"Пользователь: Explain a binary search precondition.","response":"The searched collection must be ordered according to the comparison rule used by the search algorithm."}
+{"prompt":"Пользователь: Why should a program validate user input?","response":"Validation checks that input has the expected format and range before the program uses it, reducing errors and security risks."}
+{"prompt":"Пользователь: What is a neural network parameter?","response":"A parameter is a learned value, such as a weight or bias, that training adjusts to reduce the model's objective function."}
+{"prompt":"Пользователь: Explain why validation loss can rise while training loss falls.","response":"The model may be overfitting: it improves on examples used for updates but becomes less accurate on unseen validation examples."}
+{"prompt":"Пользователь: What is the purpose of an EOS token?","response":"An end-of-sequence token marks the end of a training example or generated response and can teach the model when to stop."}
+{"prompt":"Пользователь: Answer in English. What is an API?","response":"An API is a defined interface that lets software components communicate and use each other's functionality."}
+{"prompt":"Пользователь: Если данных недостаточно, как следует отвечать?","response":"Нужно прямо указать, каких данных не хватает, не придумывать факты и задать один конкретный уточняющий вопрос."}
