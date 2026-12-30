@@ -10,6 +10,7 @@ def test_bpe_tokenizer_round_trip() -> None:
     tokenizer = BPETokenizer.train([sample, sample, "Привет, мир!"], vocab_size=300)
     encoded = tokenizer.encode(sample)
     assert tokenizer.decode(encoded) == sample
+    assert tokenizer.decode(encoded + [tokenizer.eos_token_id]) == sample
     restored = BPETokenizer.from_state(tokenizer.to_state())
     assert restored.decode(restored.encode(sample)) == sample
 
