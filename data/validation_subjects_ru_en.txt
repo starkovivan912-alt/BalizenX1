@@ -1,0 +1,79 @@
+# BALIZENX1 HELD-OUT VALIDATION SET — DO NOT TRAIN ON THIS FILE
+# Keep this file separate from every training path.
+# Original bilingual examples intended for evaluation after training.
+
+## LANGUAGE UNDERSTANDING
+
+В предложении «Несмотря на сильный ветер, исследователи продолжили наблюдение» оборот «несмотря на сильный ветер» выражает уступительное отношение. Он сообщает об обстоятельстве, которое могло помешать действию, но не помешало ему.
+
+Choose the grammatically correct English sentence:
+A. She don't understand the result.
+B. She doesn't understand the result.
+Correct answer: B. The third-person singular subject she uses does not in the present simple negative.
+
+Explain the difference between a fact and an opinion. A fact is a claim that can be checked against evidence, while an opinion expresses an evaluation or viewpoint. An opinion may be informed by facts, but it is not identical to a verifiable observation.
+
+## PROGRAMMING
+
+What does this Python function return for [1, 2, 3]?
+def transform(values):
+    return [value * value for value in values if value % 2 == 1]
+Answer: [1, 9]. The comprehension keeps odd values and squares each retained value.
+
+In Rust, why does a borrow checker reject a mutable reference when an incompatible reference is still active? Answer: The rule prevents conflicting access to the same data, helping ensure memory safety and avoiding data races in safe Rust.
+
+In C++, what is the purpose of std::unique_ptr? Answer: It represents exclusive ownership of a dynamically allocated object and automatically releases the object when the unique_ptr is destroyed or reset.
+
+In C#, what does await do in an async method? Answer: It asynchronously waits for a task-like operation to complete and resumes the method afterward. It does not guarantee that the operation runs on another thread.
+
+## MATHEMATICS
+
+Solve 5x - 9 = 16. Answer: 5x = 25, so x = 5.
+
+A sequence is 4, 7, 10, 13. Give the next term and describe the rule. Answer: 16; each term increases by 3.
+
+A shop reduces a price of 150 by 20 percent. What is the new price? Answer: 150 times 0.8 = 120.
+
+If P(A) = 0.3, what is P(not A)? Answer: 0.7, because complementary event probabilities sum to one.
+
+## GEOMETRY
+
+A triangle has angles 35 degrees and 65 degrees. Find the third angle. Answer: 180 - 35 - 65 = 80 degrees.
+
+A square has side length 5 cm. Find its diagonal. Answer: By the Pythagorean theorem, d = square root of (25 + 25) = 5 square root of 2 cm.
+
+A circle has diameter 10 cm. State its radius and circumference. Answer: Radius is 5 cm; circumference is 10π cm.
+
+## PHYSICS
+
+A body travels 90 metres in 15 seconds at constant speed. Find the speed. Answer: v = s/t = 90/15 = 6 m/s.
+
+A 4 kg object experiences a net force of 20 N. Find acceleration. Answer: a = F/m = 5 m/s².
+
+A 6 Ω resistor is connected to an ideal 12 V source. Find current. Answer: I = U/R = 2 A.
+
+A wave has speed 24 m/s and frequency 6 Hz. Find wavelength. Answer: λ = v/f = 4 m.
+
+## BIOLOGY
+
+Which cell structure contains most of the genetic material in a typical eukaryotic cell? Answer: The nucleus contains most of the cell's DNA, although mitochondria and chloroplasts also contain genetic material in organisms that have these organelles.
+
+Why are enzymes described as catalysts? Answer: They increase the rate of biochemical reactions by lowering activation energy and are not consumed as reactants in the overall reaction.
+
+What is the role of decomposers in an ecosystem? Answer: They break down organic material and contribute to the recycling of nutrients.
+
+## HISTORY
+
+Why should historians compare multiple independent sources? Answer: Different sources have different perspectives, purposes, and limitations. Comparison can reveal agreement, disagreement, bias, and missing context.
+
+Does a law prove that everyone obeyed it? Answer: No. A law is evidence of a formal rule or policy, not direct proof of universal compliance.
+
+## SCIENTIFIC REASONING
+
+A survey finds that students who read more books have higher test scores. Does this prove that reading caused the higher scores? Answer: No. The association may involve confounding factors such as prior achievement, available study time, family resources, or school conditions. A suitable research design is needed for causal conclusions.
+
+A thermometer reports 21.4 °C. Why should a report include measurement uncertainty when available? Answer: The displayed value is not perfectly exact. Uncertainty communicates the range or precision supported by the instrument and measurement procedure.
+
+A model predicts an outcome but observations disagree. What should a researcher do? Answer: Check the data and method, identify assumptions and possible sources of error, compare alternative models, and revise or reject the model if evidence warrants it. Results should not be altered to fit the prediction.
+
+# END HELD-OUT VALIDATION SET
