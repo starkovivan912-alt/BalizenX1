@@ -56,7 +56,7 @@ class TransformerBlock(nn.Module):
 
 
 class BalizenX1(nn.Module):
-    """Predicts the next UTF-8 byte from previous bytes."""
+    """Predicts the next BPE token from preceding context tokens."""
 
     def __init__(
         self,
