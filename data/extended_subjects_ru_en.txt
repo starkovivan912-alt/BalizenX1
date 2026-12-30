@@ -1,0 +1,149 @@
+# BALIZENX1 EXTENDED SUBJECT NOTES — TRAINING DATA
+# Original introductory-to-intermediate material in Russian and English.
+# This is not a complete or authoritative textbook.
+
+## RUSSIAN LANGUAGE: MORPHOLOGY AND SYNTAX
+
+Морфология изучает грамматические свойства слов и их формы. Самостоятельные части речи имеют лексическое значение и выполняют определённые синтаксические функции. Служебные части речи выражают отношения между словами или частями высказывания. Междометия передают эмоциональные реакции и побуждения.
+
+Спряжение глагола связано с изменением по лицам и числам в настоящем и будущем времени. Спряжение важно для выбора личных окончаний. Однако написание окончания определяется не только произношением: существуют правила и исключения, которые необходимо проверять по нормативному справочнику.
+
+Причастие сочетает признаки глагола и прилагательного. Деепричастие обозначает добавочное действие и обычно относится к тому же действующему лицу, что и сказуемое. Нарушение этого условия может привести к грамматической ошибке: «Подъезжая к станции, у меня выпал билет» — конструкция ошибочна, потому что грамматическое подлежащее не выполняет действие подъезда.
+
+Сложноподчинённое предложение содержит главную и придаточную части. Придаточные могут выражать изъяснительные, определительные и обстоятельственные отношения. Средство связи и смысловое отношение помогают определить тип придаточной части. Сложносочинённое предложение соединяет равноправные части сочинительными союзами.
+
+## ENGLISH: GRAMMAR AND READING
+
+English uses grammatical word order, auxiliary verbs, inflection, and context to express relationships. The present perfect connects a past event or state with a present reference point. It is formed with have or has and a past participle. The past simple commonly locates a completed event in a finished past time. The choice depends on meaning and context, not on a mechanical translation of one tense from another language.
+
+Modal verbs express ability, possibility, permission, obligation, or probability. Can may express ability or possibility. Must can express strong obligation or a logical conclusion. Should commonly expresses advice or expectation. Modal meanings depend on context and register.
+
+Conditional constructions describe possible, hypothetical, or counterfactual situations. A common first conditional uses if plus present simple and a future-oriented main clause: “If the test passes, the build will continue.” A second conditional commonly describes an unreal or less likely present or future situation. These are patterns, not a complete description of every conditional construction.
+
+A paragraph normally develops one central idea. A topic sentence can introduce the point, supporting sentences can provide reasons or evidence, and a concluding sentence can connect the idea to the wider argument. Cohesion is supported by references, transitions, repeated key terms, and logical ordering.
+
+## PYTHON: DATA STRUCTURES AND SOFTWARE DESIGN
+
+A stack is a last-in, first-out structure. A queue is a first-in, first-out structure. Python lists can implement stacks efficiently with append and pop at the end. collections.deque is usually a better queue because removing from the front of a list shifts remaining elements.
+
+A dictionary is a hash table implementation in CPython and commonly provides average-case constant-time lookup under ordinary conditions. Hash collisions are handled by the implementation. Keys must be hashable, which generally means their hash and equality behavior remain stable while used as keys.
+
+A generator yields values lazily. It can reduce memory use when processing a large sequence because it need not build the entire result at once. A generator is usually consumed as it is iterated. If repeated traversal is needed, create a new generator or materialize the values.
+
+A decorator is a callable that takes a function or class and returns a replacement or wrapper. Decorators can add logging, caching, authorization checks, or timing. functools.wraps preserves useful metadata from the wrapped function. Decorators should not obscure important control flow.
+
+A context manager defines setup and cleanup behavior, usually through __enter__ and __exit__ or a contextmanager helper. The with statement makes cleanup predictable when control leaves the block, including when an exception occurs.
+
+A dataclass can generate common methods such as initialization and representation. Type hints improve readability and support static analysis tools, but Python does not automatically validate every annotation at runtime. A static type checker can identify many likely type errors before execution.
+
+A unit test should be deterministic, focused, and independent of unrelated external services. A test name should communicate the behavior being checked. Boundary cases include empty input, one element, minimum and maximum values, invalid input, and duplicate values. Integration tests check interactions between components.
+
+## RUST: TYPES, ITERATORS, AND CONCURRENCY
+
+Rust's ownership model is based on a single owner for most values. When the owner goes out of scope, the value is dropped. A move transfers ownership. Types implementing Copy are copied rather than moved in many assignment contexts. Clone explicitly creates a duplicate when the type supports it.
+
+A lifetime parameter describes a relationship between references. It helps the compiler verify that returned references cannot outlive the data they refer to. Lifetime annotations do not extend an object's lifetime; they express constraints that must already be valid.
+
+Traits define shared behavior. A generic function can require a trait bound such as T: Display. Trait objects such as dyn Trait support dynamic dispatch when the concrete type is not known at compile time. Static dispatch through generics can enable inlining but may increase code size.
+
+Iterators are lazy: adapter methods such as map and filter generally do not process items until a consuming method such as collect, fold, or for_each is called. Iterator composition can express data transformations without manually managing indexes.
+
+A Result value should be handled deliberately. The ? operator propagates an error to the caller, while match allows custom handling. unwrap and expect can be appropriate in tests or when an invariant is genuinely guaranteed, but careless use can cause a panic in ordinary application paths.
+
+A mutex provides synchronized access to shared state. A channel transfers messages between concurrent tasks or threads. Arc provides shared ownership across threads, while Mutex provides mutual exclusion for mutable access. These tools should be selected based on the ownership and synchronization needs of the program.
+
+## C++: OBJECT LIFETIME AND GENERIC PROGRAMMING
+
+Object lifetime determines when an object's resources are acquired and released. Automatic objects are destroyed when their scope ends. Dynamic allocation should normally be managed by an owning abstraction such as a standard container or smart pointer. A dangling reference refers to an object whose lifetime has ended.
+
+Move semantics allow resources to be transferred from temporary or explicitly movable objects. An rvalue reference is written T&&. std::move casts an expression to an rvalue category; it does not itself move data. The selected move constructor or move assignment operator performs the transfer when available.
+
+A template parameter can represent a type or value. Concepts, introduced in C++20, express constraints on template arguments. A constrained template can produce clearer diagnostics and document the operations required from a type.
+
+An iterator abstracts traversal through a sequence. Standard algorithms such as find, transform, sort, and count_if operate on iterator ranges. Prefer algorithms that express intent rather than hand-written index loops when they make code clearer.
+
+Const correctness communicates which operations can modify an object. A const member function promises not to modify the observable state of the object through ordinary non-mutable members. Passing large read-only objects by const reference can avoid copying.
+
+## C#: RUNTIME, MEMORY, AND APPLICATION STRUCTURE
+
+The Common Language Runtime manages execution of .NET applications. It provides services such as garbage collection, type safety checks, exception handling, and runtime support. Garbage collection reclaims managed objects that are no longer reachable; it does not automatically release every external resource immediately.
+
+A value type is stored according to its usage and runtime representation; it is not correct to claim that every value type always lives on the stack. A reference type variable holds a reference to an object. Boxing converts a value type to object or an implemented interface representation, and unboxing extracts the value with a compatible type.
+
+An interface allows a component to depend on a contract rather than a concrete implementation. Dependency injection supplies required services from outside a component. This improves testability when dependencies are replaceable and interfaces represent meaningful boundaries.
+
+Task-based asynchronous programming is useful for I/O-bound work. CancellationToken communicates a cooperative cancellation request. Cancellation does not forcibly terminate arbitrary code; the operation must observe the token. Exceptions from awaited tasks are propagated to the awaiting code.
+
+Garbage collection does not replace deterministic disposal. File handles, sockets, and other operating-system resources should be released through IDisposable and using. An async method that owns an asynchronous disposable resource may use await using when the type implements IAsyncDisposable.
+
+## HISTORY: METHODS AND GLOBAL PERSPECTIVES
+
+Chronology arranges events in time, but chronology alone does not explain causation. Historians distinguish long-term structures, medium-term developments, and immediate triggers. A conflict may have multiple causes that interact rather than one simple origin.
+
+Primary sources were produced during the period being studied or by participants and witnesses. Secondary sources interpret and analyze evidence using later scholarship. The distinction depends on the research question: a newspaper can be a primary source for public discourse and a secondary account for an earlier event.
+
+Historical comparison can reveal similarities and differences between societies, but comparisons must define the units and criteria. Similar institutions may emerge under different conditions, and similar events can have different consequences. Avoid treating one region's history as the universal pattern.
+
+Trade networks moved goods, technologies, ideas, pathogens, and people. Their effects were unequal. Commercial integration could support urban growth while also creating dependencies and unequal power relationships. Historical analysis should identify who benefited, who bore costs, and how evidence supports those claims.
+
+Industrialization involved changes in production, energy, transport, finance, labor, and urban life. It was not a single invention or a uniform process. Different regions industrialized at different times and followed distinct paths shaped by resources, institutions, markets, and political choices.
+
+## BIOLOGY: CELL PROCESSES AND ECOLOGY
+
+Enzymes are biological catalysts. They increase reaction rates by lowering activation energy and are not consumed as reactants in the overall reaction. Enzyme activity depends on conditions such as temperature, pH, substrate concentration, and inhibitors. Extreme conditions can alter the structure of an enzyme and reduce its activity.
+
+Cellular respiration includes glycolysis, processes associated with the citric acid cycle, and electron transport in aerobic organisms. The exact pathways differ among organisms. ATP is an energy-transfer molecule used in many cellular processes. Energy transformations are not perfectly efficient, and some energy is dissipated as heat.
+
+A population is a group of individuals of the same species in an area. Population size changes through births, deaths, immigration, and emigration. A carrying capacity is a model-based estimate of the population size an environment can support under specified conditions; it can change when resources and environmental conditions change.
+
+A food web represents feeding relationships among organisms. Trophic levels simplify these relationships, but many organisms feed at multiple levels. Energy transfer between trophic levels is limited by biological processes and energy dissipation. Nutrient cycles, unlike energy flow, involve repeated movement of matter through organisms and the environment.
+
+Biodiversity includes variation within species, between species, and among ecosystems. Habitat loss, invasive species, pollution, overexploitation, and climate change can contribute to biodiversity decline. Conservation planning uses ecological evidence, community knowledge, and evaluation of trade-offs.
+
+## MATHEMATICS: FUNCTIONS, STATISTICS, AND PROOF
+
+A polynomial is a finite sum of terms with non-negative integer powers of a variable and coefficients from a specified number system. Polynomial operations include addition, multiplication, and factorization. The degree is the highest exponent with a nonzero coefficient.
+
+A system of linear equations can be represented as the intersection of lines or planes. A system may have one solution, no solution, or infinitely many solutions. Elimination combines equations to remove a variable. Substitution replaces a variable using an equivalent expression.
+
+A derivative measures an instantaneous rate of change for a function where the derivative exists. Geometrically, it is the slope of the tangent line. The derivative of x^n is n x^(n-1) for appropriate real x and integer n under the usual rules. A derivative can help locate local extrema, but endpoints and domain restrictions must also be considered.
+
+An integral can represent accumulated change or signed area. The definite integral depends on an interval and a function. The fundamental theorem of calculus connects differentiation and integration under suitable conditions. Units matter: integrating a rate over time can produce a total quantity.
+
+A sample statistic estimates a population characteristic. Sampling bias occurs when the selection method systematically excludes or overrepresents parts of the target population. A larger biased sample does not automatically become representative. Uncertainty should be reported rather than hidden.
+
+A mathematical proof begins with definitions and accepted premises and uses valid inference rules to establish a conclusion. Induction proves a statement over a sequence of natural-number cases by establishing a base case and an inductive step. A proof by contradiction assumes the negation and derives an inconsistency.
+
+## GEOMETRY: TRANSFORMATIONS AND TRIGONOMETRY
+
+A rigid transformation preserves distances and angle measures. Translations, rotations, and reflections are rigid transformations in Euclidean geometry. A dilation changes distances by a scale factor while preserving angle measures and shape. Similarity combines a dilation with rigid transformations.
+
+The sine, cosine, and tangent functions relate angles to side ratios in right triangles. For an acute angle θ, sine is opposite over hypotenuse, cosine is adjacent over hypotenuse, and tangent is opposite over adjacent. These definitions extend to the unit circle for broader angle values.
+
+The law of sines relates each side of a triangle to the sine of its opposite angle: a/sin(A) = b/sin(B) = c/sin(C). The law of cosines generalizes the Pythagorean theorem: c² = a² + b² - 2ab cos(C). These relations can solve non-right triangles when the given information is sufficient.
+
+Coordinate geometry expresses geometric objects with equations. A line can be represented by a linear equation. A circle with center (h, k) and radius r has equation (x-h)² + (y-k)² = r². Coordinate methods can verify geometric properties through algebra.
+
+## PHYSICS: FIELDS, CIRCUITS, AND THERMAL MODELS
+
+A vector has magnitude and direction. Position, velocity, acceleration, force, and momentum are vector quantities. Scalars have magnitude but no direction. Vector components along perpendicular axes can be analyzed independently in many classical mechanics problems.
+
+Uniform circular motion has constant speed but changing velocity direction. The centripetal acceleration points toward the center and has magnitude v²/r. The required net inward force is mv²/r. This is not a new kind of force; it is the net radial component of existing forces.
+
+A gravitational field describes gravitational force per unit mass. Near a spherical body outside its surface, the field magnitude in a simple Newtonian model is GM/r². The model assumes a spherically symmetric mass distribution and neglects relativistic effects.
+
+A series circuit carries the same current through each component. The total resistance of ideal resistors in series is the sum of their resistances. In a parallel circuit, each branch has the same voltage, and equivalent resistance satisfies the reciprocal-sum relation for ideal resistors. Real circuits also involve source resistance and component limits.
+
+Thermal equilibrium occurs when systems in thermal contact have no net heat transfer due to temperature difference. Specific heat capacity relates heat transfer to mass and temperature change in a simple model: Q = mcΔT. Phase changes may involve latent heat while temperature remains approximately constant under the idealized conditions.
+
+The first law of thermodynamics is an energy conservation statement. Sign conventions for heat and work differ across textbooks, so a solution must state its convention. The second law introduces constraints on spontaneous processes and entropy change in an isolated system.
+
+## READING DATA AND REASONING
+
+A table organizes observations into rows and columns. A graph displays relationships visually. Before interpreting a graph, inspect its title, axes, units, scale, legend, and sample. A truncated axis can exaggerate apparent differences. A logarithmic scale changes how equal visual distances correspond to numerical ratios.
+
+An average can conceal variation and outliers. Always consider the distribution, sample size, and measurement method. Two groups can have the same mean but very different spreads. Median and quantiles may be more informative for skewed data.
+
+A causal claim should identify the proposed mechanism and rule out plausible alternative explanations. Random assignment can reduce confounding in experiments, while observational studies require careful adjustment and cautious interpretation. No single method removes every source of uncertainty.
+
+# END EXTENDED TRAINING NOTES
