@@ -14,16 +14,26 @@ from balizen.model import BalizenX1
 from balizen.tokenizer import ByteTokenizer
 
 
-def load_tokens(path: str, tokenizer: ByteTokenizer) -> torch.Tensor:
-    file_path = Path(path)
-    if not file_path.is_file():
-        raise FileNotFoundError(
-            f"Training file not found: {file_path}. Create it using your own permitted text data."
-        )
-    text = file_path.read_text(encoding="utf-8")
-    if not text:
-        raise ValueError(f"Training file is empty: {file_path}")
-    return torch.tensor(tokenizer.encode(text), dtype=torch.long)
+def load_tokens(paths: str | list[str], tokenizer: ByteTokenizer) -> torch.Tensor:
+    """Load one UTF-8 text file or concatenate a configured list of files."""
+    if isinstance(paths, str):
+        paths = [paths]
+    if not paths:
+        raise ValueError("At least one data file must be configured.")
+
+    parts: list[str] = []
+    for path in paths:
+        file_path = Path(path)
+        if not file_path.is_file():
+            raise FileNotFoundError(
+                f"Data file not found: {file_path}. Add permitted UTF-8 text data."
+            )
+        content = file_path.read_text(encoding="utf-8")
+        if not content.strip():
+            raise ValueError(f"Data file is empty: {file_path}")
+        parts.append(content)
+
+    return torch.tensor(tokenizer.encode("\n\n".join(parts)), dtype=torch.long)
 
 
 def get_batch(
