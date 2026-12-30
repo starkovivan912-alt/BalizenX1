@@ -1,5 +1,4 @@
-"""Train BalizenX1 from locally supplied plain-text data."""
-
+"""Train BalizenX1 with a corpus-trained byte-level BPE tokenizer."""
 from __future__ import annotations
 
 import argparse
@@ -11,40 +10,32 @@ from pathlib import Path
 import torch
 
 from balizen.model import BalizenX1
-from balizen.tokenizer import ByteTokenizer
+from balizen.tokenizer import BPETokenizer
 
 
-def load_tokens(paths: str | list[str], tokenizer: ByteTokenizer) -> torch.Tensor:
-    """Load one UTF-8 text file or concatenate a configured list of files."""
+def load_texts(paths: str | list[str]) -> list[str]:
     if isinstance(paths, str):
         paths = [paths]
     if not paths:
         raise ValueError("At least one data file must be configured.")
-
-    parts: list[str] = []
+    texts = []
     for path in paths:
         file_path = Path(path)
         if not file_path.is_file():
-            raise FileNotFoundError(
-                f"Data file not found: {file_path}. Add permitted UTF-8 text data."
-            )
+            raise FileNotFoundError(f"Data file not found: {file_path}")
         content = file_path.read_text(encoding="utf-8")
         if not content.strip():
             raise ValueError(f"Data file is empty: {file_path}")
-        parts.append(content)
-
-    return torch.tensor(tokenizer.encode("\n\n".join(parts)), dtype=torch.long)
+        texts.append(content)
+    return texts
 
 
 def get_batch(
-    tokens: torch.Tensor,
-    batch_size: int,
-    block_size: int,
-    device: torch.device,
+    tokens: torch.Tensor, batch_size: int, block_size: int, device: torch.device,
 ) -> tuple[torch.Tensor, torch.Tensor]:
-    if tokens.numel() <= block_size:
+    if tokens.numel() <= block_size + 1:
         raise ValueError(
-            f"Dataset needs more than {block_size} bytes; found {tokens.numel()}."
+            f"Dataset needs more than {block_size + 1} tokens; found {tokens.numel()}."
         )
     starts = torch.randint(0, tokens.numel() - block_size - 1, (batch_size,))
     x = torch.stack([tokens[i:i + block_size] for i in starts])
@@ -54,16 +45,11 @@ def get_batch(
 
 @torch.no_grad()
 def estimate_loss(
-    model: BalizenX1,
-    train_tokens: torch.Tensor,
-    val_tokens: torch.Tensor,
-    batch_size: int,
-    block_size: int,
-    device: torch.device,
-    eval_batches: int,
+    model: BalizenX1, train_tokens: torch.Tensor, val_tokens: torch.Tensor,
+    batch_size: int, block_size: int, device: torch.device, eval_batches: int,
 ) -> dict[str, float]:
     model.eval()
-    results: dict[str, float] = {}
+    results = {}
     for name, tokens in (("train", train_tokens), ("val", val_tokens)):
         losses = []
         for _ in range(eval_batches):
@@ -82,44 +68,58 @@ def main() -> None:
     args = parser.parse_args()
 
     config = json.loads(Path(args.config).read_text(encoding="utf-8"))
-    seed = int(config["seed"])
-    random.seed(seed)
-    torch.manual_seed(seed)
+    random.seed(int(config["seed"]))
+    torch.manual_seed(int(config["seed"]))
     if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(seed)
+        torch.cuda.manual_seed_all(int(config["seed"]))
 
-    model_cfg = config["model"]
+    train_texts = load_texts(config["data"]["train_path"])
+    val_texts = load_texts(config["data"]["val_path"])
+    tokenizer_cfg = config.get("tokenizer", {})
+    tokenizer = BPETokenizer.train(
+        train_texts,
+        vocab_size=int(tokenizer_cfg.get("vocab_size", 1024)),
+        min_frequency=int(tokenizer_cfg.get("min_frequency", 2)),
+    )
+    train_tokens = torch.tensor(
+        [token for text in train_texts for token in tokenizer.encode(text + "\n")],
+        dtype=torch.long,
+    )
+    val_tokens = torch.tensor(
+        [token for text in val_texts for token in tokenizer.encode(text + "\n")],
+        dtype=torch.long,
+    )
+
+    model_cfg = dict(config["model"])
+    model_cfg["vocab_size"] = tokenizer.vocab_size
     train_cfg = config["training"]
-    tokenizer = ByteTokenizer()
     device_name = config.get("device", "auto")
     device = torch.device(
         "cuda" if device_name == "auto" and torch.cuda.is_available()
-        else "cpu" if device_name == "auto"
-        else device_name
+        else "cpu" if device_name == "auto" else device_name
     )
-
-    train_tokens = load_tokens(config["data"]["train_path"], tokenizer)
-    val_tokens = load_tokens(config["data"]["val_path"], tokenizer)
     block_size = int(model_cfg["block_size"])
     batch_size = int(train_cfg["batch_size"])
-    for label, tokens in (("train", train_tokens), ("validation", val_tokens)):
+    for label, tokens in (("training", train_tokens), ("validation", val_tokens)):
         if tokens.numel() <= block_size + 1:
-            raise ValueError(f"{label} data must contain more than {block_size + 1} bytes")
+            raise ValueError(f"{label} data must contain more than {block_size + 1} tokens")
 
     model = BalizenX1(**model_cfg).to(device)
     optimizer = torch.optim.AdamW(
-        model.parameters(),
-        lr=float(train_cfg["learning_rate"]),
+        model.parameters(), lr=float(train_cfg["learning_rate"]),
         weight_decay=float(train_cfg["weight_decay"]),
     )
     checkpoint_dir = Path(train_cfg["checkpoint_dir"])
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
     max_steps = int(train_cfg["max_steps"])
     eval_interval = int(train_cfg["eval_interval"])
+    best_val = float("inf")
 
     print(f"Device: {device}")
     print(f"Parameters: {sum(p.numel() for p in model.parameters()):,}")
-    print(f"Train bytes: {train_tokens.numel():,}; validation bytes: {val_tokens.numel():,}")
+    print(f"Tokenizer: byte-level BPE, vocabulary {tokenizer.vocab_size}")
+    print(f"Context: {block_size} tokens")
+    print(f"Train tokens: {train_tokens.numel():,}; validation tokens: {val_tokens.numel():,}")
 
     for step in range(1, max_steps + 1):
         model.train()
@@ -137,20 +137,21 @@ def main() -> None:
                 block_size, device, int(train_cfg["eval_batches"]),
             )
             print(
-                f"step {step}/{max_steps} | "
-                f"train loss {metrics['train']:.4f} | "
+                f"step {step}/{max_steps} | train loss {metrics['train']:.4f} | "
                 f"val loss {metrics['val']:.4f} | "
                 f"val perplexity {math.exp(min(metrics['val'], 20)):.2f}"
             )
-            torch.save(
-                {
-                    "model_config": model_cfg,
-                    "model_state": model.state_dict(),
-                    "step": step,
-                    "validation_loss": metrics["val"],
-                },
-                checkpoint_dir / "latest.pt",
-            )
+            checkpoint = {
+                "model_config": model_cfg,
+                "model_state": model.state_dict(),
+                "tokenizer_state": tokenizer.to_state(),
+                "step": step,
+                "validation_loss": metrics["val"],
+            }
+            torch.save(checkpoint, checkpoint_dir / "latest.pt")
+            if metrics["val"] < best_val:
+                best_val = metrics["val"]
+                torch.save(checkpoint, checkpoint_dir / "best.pt")
 
 
 if __name__ == "__main__":
