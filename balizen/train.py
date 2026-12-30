@@ -1,4 +1,4 @@
-"""Train BalizenX1 with a corpus-trained byte-level BPE tokenizer."""
+"""Train BalizenX1 with language-modeling and response-only dialogue batches."""
 from __future__ import annotations
 
 import argparse
@@ -30,17 +30,65 @@ def load_texts(paths: str | list[str]) -> list[str]:
     return texts
 
 
+def load_dialogues(path: str) -> list[dict[str, str]]:
+    file_path = Path(path)
+    if not file_path.is_file():
+        raise FileNotFoundError(f"Dialogue file not found: {file_path}")
+    rows = []
+    for line_number, line in enumerate(file_path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        if not isinstance(row.get("prompt"), str) or not isinstance(row.get("response"), str):
+            raise ValueError(f"Invalid dialogue record at {file_path}:{line_number}")
+        rows.append(row)
+    if not rows:
+        raise ValueError(f"No dialogue examples found in {file_path}")
+    return rows
+
+
+def render_dialogue(prompt: str, response: str) -> str:
+    return f"### Пользователь:\n{prompt.strip()}\n### Balizen:\n{response.strip()}\n"
+
+
 def get_batch(
     tokens: torch.Tensor, batch_size: int, block_size: int, device: torch.device,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     if tokens.numel() <= block_size + 1:
-        raise ValueError(
-            f"Dataset needs more than {block_size + 1} tokens; found {tokens.numel()}."
-        )
+        raise ValueError(f"Dataset needs more than {block_size + 1} tokens; found {tokens.numel()}.")
     starts = torch.randint(0, tokens.numel() - block_size - 1, (batch_size,))
     x = torch.stack([tokens[i:i + block_size] for i in starts])
     y = torch.stack([tokens[i + 1:i + block_size + 1] for i in starts])
     return x.to(device), y.to(device)
+
+
+def get_dialogue_batch(
+    dialogues: list[dict[str, str]], tokenizer: BPETokenizer, batch_size: int,
+    block_size: int, device: torch.device,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    inputs = torch.zeros((batch_size, block_size), dtype=torch.long)
+    targets = torch.full((batch_size, block_size), -100, dtype=torch.long)
+    for row in range(batch_size):
+        item = random.choice(dialogues)
+        prompt_text = f"### Пользователь:\n{item['prompt'].strip()}\n### Balizen:\n"
+        prompt_ids = tokenizer.encode(prompt_text)
+        answer_ids = tokenizer.encode(item["response"].strip() + "\n")
+        answer_ids = answer_ids[:block_size]
+        prompt_ids = prompt_ids[-max(1, block_size - len(answer_ids)):]
+        combined = prompt_ids + answer_ids
+        if len(combined) < 2:
+            continue
+        sequence = torch.tensor(combined[:block_size + 1], dtype=torch.long)
+        x = sequence[:-1]
+        y = sequence[1:].clone()
+        prompt_target_count = max(0, len(prompt_ids) - 1)
+        y[:prompt_target_count] = -100
+        length = min(x.numel(), block_size)
+        inputs[row, :length] = x[:length]
+        targets[row, :length] = y[:length]
+    if torch.all(targets == -100):
+        raise ValueError("Dialogue batch contains no response targets.")
+    return inputs.to(device), targets.to(device)
 
 
 @torch.no_grad()
@@ -66,7 +114,6 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Train BalizenX1 from scratch")
     parser.add_argument("--config", default="configs/base.json")
     args = parser.parse_args()
-
     config = json.loads(Path(args.config).read_text(encoding="utf-8"))
     random.seed(int(config["seed"]))
     torch.manual_seed(int(config["seed"]))
@@ -75,9 +122,14 @@ def main() -> None:
 
     train_texts = load_texts(config["data"]["train_path"])
     val_texts = load_texts(config["data"]["val_path"])
+    dialogue_path = config["data"].get("dialogue_path")
+    dialogues = load_dialogues(dialogue_path) if dialogue_path else []
+    tokenizer_texts = train_texts + [
+        render_dialogue(row["prompt"], row["response"]) for row in dialogues
+    ]
     tokenizer_cfg = config.get("tokenizer", {})
     tokenizer = BPETokenizer.train(
-        train_texts,
+        tokenizer_texts,
         vocab_size=int(tokenizer_cfg.get("vocab_size", 1024)),
         min_frequency=int(tokenizer_cfg.get("min_frequency", 2)),
     )
@@ -120,10 +172,14 @@ def main() -> None:
     print(f"Tokenizer: byte-level BPE, vocabulary {tokenizer.vocab_size}")
     print(f"Context: {block_size} tokens")
     print(f"Train tokens: {train_tokens.numel():,}; validation tokens: {val_tokens.numel():,}")
+    print(f"Instruction examples: {len(dialogues)}")
 
     for step in range(1, max_steps + 1):
         model.train()
-        x, y = get_batch(train_tokens, batch_size, block_size, device)
+        if dialogues and step % 2 == 0:
+            x, y = get_dialogue_batch(dialogues, tokenizer, batch_size, block_size, device)
+        else:
+            x, y = get_batch(train_tokens, batch_size, block_size, device)
         _, loss = model(x, y)
         assert loss is not None
         optimizer.zero_grad(set_to_none=True)
