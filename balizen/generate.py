@@ -1,4 +1,4 @@
-"""Generate text from a trained BalizenX1 checkpoint."""
+"""Generate text from a trained BalizenX1 checkpoint with baseline safety checks."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import argparse
 import torch
 
 from balizen.model import BalizenX1
+from balizen.safety import moderate_generation, moderate_text, refusal_for
 from balizen.tokenizer import ByteTokenizer
 
 
@@ -18,6 +19,11 @@ def main() -> None:
     parser.add_argument("--temperature", type=float, default=0.8)
     parser.add_argument("--top-k", type=int, default=40)
     args = parser.parse_args()
+
+    prompt_check = moderate_text(args.prompt)
+    if not prompt_check.allowed:
+        print(refusal_for(prompt_check.category))
+        return
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=True)
@@ -34,7 +40,8 @@ def main() -> None:
         temperature=args.temperature,
         top_k=args.top_k,
     )
-    print(tokenizer.decode(output[0].tolist()))
+    generated = tokenizer.decode(output[0].tolist())
+    print(moderate_generation(args.prompt, generated))
 
 
 if __name__ == "__main__":
