@@ -32,15 +32,15 @@ class BPETokenizer:
 
     @classmethod
     def train(cls, texts: list[str], vocab_size: int = 1024, min_frequency: int = 2) -> "BPETokenizer":
-        if vocab_size < 256:
-            raise ValueError("vocab_size must be at least 256")
+        if vocab_size < 257:
+            raise ValueError("vocab_size must be at least 257, including EOS")
         sequences: Counter[tuple[bytes, ...]] = Counter()
         for text in texts:
             for piece in cls._pieces(text):
                 sequences[tuple(bytes([value]) for value in piece)] += 1
 
         merges: list[tuple[bytes, bytes]] = []
-        for _ in range(vocab_size - 256):
+        for _ in range(vocab_size - 257):
             pair_counts: Counter[tuple[bytes, bytes]] = Counter()
             for symbols, frequency in sequences.items():
                 for index in range(len(symbols) - 1):
