@@ -1,0 +1,315 @@
+# BALIZENX1 EDUCATIONAL CORPUS — ORIGINAL STARTER EDITION
+# Russian and English. Original explanatory text written for this project.
+# This is an introductory corpus, not a complete textbook or authoritative reference.
+
+## RUSSIAN LANGUAGE — РУССКИЙ ЯЗЫК
+
+Русский язык относится к восточнославянской группе славянских языков. Современный русский алфавит основан на кириллице и содержит тридцать три буквы. Буква обозначает звук или участвует в передаче звукового значения. Звуки речи делятся на гласные и согласные. Гласные образуют вершину слога, а согласные произносятся с различными преградами воздушному потоку.
+
+В русском языке десять букв, обозначающих гласные звуки: а, е, ё, и, о, у, ы, э, ю, я. Буквы е, ё, ю, я в определённых позициях могут обозначать сочетание согласного [й] и гласного, а также указывать на мягкость предшествующего согласного. Мягкий знак ь и твёрдый знак ъ сами по себе звуков не обозначают. Они выполняют орфографические функции.
+
+Имя существительное обозначает предмет, лицо, явление или понятие. Оно отвечает на вопросы «кто?» и «что?». Существительные изменяются по падежам и числам, а в единственном числе имеют род. В русском языке шесть падежей: именительный, родительный, дательный, винительный, творительный и предложный. Падеж показывает синтаксическую связь существительного с другими словами.
+
+Имя прилагательное обозначает признак предмета и обычно согласуется с существительным в роде, числе и падеже. Глагол обозначает действие или состояние. Глаголы изменяются по временам, лицам и числам; в прошедшем времени также выражают род в единственном числе. Вид глагола бывает совершенным и несовершенным. Несовершенный вид обычно представляет действие как процесс или повторение, а совершенный — как ограниченное или достигнутое действие.
+
+Предложение — грамматически организованная единица речи, выражающая законченную мысль или сообщение. Грамматическая основа обычно включает подлежащее и сказуемое. Подлежащее называет то, о чём говорится, а сказуемое сообщает о подлежащем. Простое предложение содержит одну грамматическую основу. Сложное предложение содержит две или более грамматические основы.
+
+Пунктуация помогает передавать смысловые и грамматические отношения на письме. Точка завершает повествовательное предложение. Вопросительный знак указывает на вопрос, восклицательный — на эмоционально усиленное высказывание. Запятая разделяет однородные члены, части сложного предложения и некоторые обороты. Правила постановки знаков препинания зависят от структуры предложения, а не только от паузы при чтении.
+
+Пример разбора: «Студент внимательно читает книгу». Подлежащее — «студент», сказуемое — «читает», дополнение — «книгу», обстоятельство образа действия — «внимательно». Предложение простое, повествовательное, распространённое. Слово «студент» стоит в именительном падеже, а «книгу» — в винительном.
+
+## ENGLISH LANGUAGE — АНГЛИЙСКИЙ ЯЗЫК
+
+English is a West Germanic language. Its modern writing system uses the Latin alphabet with twenty-six letters. Spelling and pronunciation do not always correspond directly: one letter or letter group may represent different sounds, and the same sound may have several spellings. Learners should distinguish letters, phonemes, syllables, stress, and intonation.
+
+A noun names a person, place, object, event, or abstract idea. Nouns can be countable or uncountable. Countable nouns have singular and plural forms and can be used with numbers. Uncountable nouns usually describe substances, concepts, or categories and do not normally take a plural form in their general sense. Articles include the indefinite articles a and an, the definite article the, and the zero article.
+
+A verb expresses an action, event, or state. English verbs have tense and aspect forms. The present simple commonly describes habits, general facts, and regular situations: “Water boils at a suitable temperature under ordinary atmospheric pressure.” The present continuous commonly describes an action in progress: “The student is reading.” The past simple describes a completed past event: “They tested the program yesterday.” The future can be expressed in several ways, including will, be going to, and the present continuous for arrangements.
+
+The subject is commonly placed before the verb in a basic declarative clause. An object may follow a transitive verb. Adjectives usually appear before the noun they modify: “a careful engineer.” Adverbs can modify verbs, adjectives, or other adverbs. Questions often use an auxiliary verb: “Do you understand?” Negation commonly uses not with an auxiliary or a form of be.
+
+A clause contains a subject and a predicate. An independent clause can stand as a sentence. A dependent clause functions as part of a larger sentence. Coordinating conjunctions such as and, but, or, and so connect units of similar grammatical status. Subordinating conjunctions such as because, although, if, and when introduce dependent clauses.
+
+Example: “The programmer carefully checks the function because the input may be invalid.” The main clause is “The programmer carefully checks the function.” The dependent clause is “because the input may be invalid.” The word “programmer” is the subject, “checks” is the verb, “the function” is the object, and “carefully” is an adverb.
+
+## PYTHON PROGRAMMING
+
+Python is a high-level, general-purpose programming language. It emphasizes readable syntax and supports procedural, object-oriented, and functional programming styles. A Python source file commonly uses the .py extension. The Python interpreter executes source code, while implementation details such as bytecode and runtime behavior depend on the Python implementation and version.
+
+A variable is a name bound to an object. Python uses dynamic typing: a name can refer to objects of different types at different times. Common built-in types include int, float, bool, str, list, tuple, dict, and set. Strings are immutable sequences of Unicode code points. Lists are mutable ordered collections. Tuples are immutable ordered collections. Dictionaries map hashable keys to values. Sets store unique hashable elements.
+
+Example:
+name = "Ada"
+age = 20
+scores = [90, 85, 94]
+profile = {"name": name, "age": age}
+print(profile["name"])
+The assignment operator binds names to objects. The expression profile["name"] retrieves the value associated with the key "name".
+
+An if statement selects a branch according to a Boolean condition. A for loop iterates over an iterable. A while loop repeats while a condition remains true. The range function produces an integer sequence suitable for iteration. break exits the nearest loop, and continue skips to its next iteration.
+
+Example:
+total = 0
+for number in range(1, 6):
+    total += number
+print(total)
+The loop adds the integers one through five. The result is 15.
+
+A function is defined with def. Parameters receive values when the function is called. return sends a result to the caller. A function should ideally have a clear responsibility and a documented contract.
+def square(value: int) -> int:
+    return value * value
+The annotation describes the intended parameter and return types, but ordinary Python does not enforce these annotations at runtime by itself.
+
+Exceptions represent errors or unusual conditions. try and except handle selected exceptions. finally runs during cleanup whether an exception occurred or not. A program should catch specific expected exceptions rather than silently ignoring every error. Files should be opened with a context manager so they are closed reliably:
+with open("notes.txt", "r", encoding="utf-8") as file:
+    contents = file.read()
+
+A class defines a type of object and its behavior. __init__ initializes a new instance. self refers to the instance in instance methods. Inheritance allows a class to derive behavior from another class, but composition is often simpler when one object can use another without becoming its subtype. Encapsulation means keeping implementation details behind a clear interface.
+
+Modules organize code into files. Packages group modules. pip installs third-party packages into a Python environment. A virtual environment isolates project dependencies. Requirements should be pinned or constrained when reproducibility matters. Unit tests check small pieces of behavior. The standard unittest framework and third-party pytest are common testing tools.
+
+Algorithmic complexity describes how resource use grows with input size. A loop over n elements is often O(n). Two nested loops over n elements may be O(n squared). A dictionary lookup is average-case O(1) under ordinary assumptions, but complexity guarantees depend on the operation and implementation. Measure performance rather than guessing.
+
+## RUST PROGRAMMING
+
+Rust is a systems programming language designed around performance, memory safety, and concurrency. It uses a compiler and a type system that checks many memory and data-race errors before a program runs. A Cargo project commonly stores source code in src/main.rs or src/lib.rs. Cargo manages builds, dependencies, tests, and packages.
+
+A binding is immutable by default. The let keyword creates a binding, and let mut allows mutation:
+let count = 3;
+let mut total = 0;
+total += count;
+Rust distinguishes values and references. Ownership determines which binding is responsible for a value. When an owned value moves, the previous binding can no longer be used unless the type implements Copy. Borrowing provides access through references without transferring ownership.
+
+A shared reference has the form &T. A mutable reference has the form &mut T. At a given time, Rust generally permits either multiple shared references or one mutable reference to a value, subject to the language's borrowing rules. These rules prevent many conflicting accesses. Lifetimes describe how long references remain valid; they are checked by the compiler and are not ordinary runtime timers.
+
+Rust uses Option<T> for a value that may be present or absent. Some(value) represents presence, and None represents absence. Result<T, E> represents success or failure. Ok(value) carries a successful result, and Err(error) carries an error. The question-mark operator propagates errors from functions that return a compatible Result or Option type.
+
+Example:
+fn divide(a: f64, b: f64) -> Result<f64, &'static str> {
+    if b == 0.0 {
+        return Err("division by zero");
+    }
+    Ok(a / b)
+}
+This function makes failure explicit rather than returning an arbitrary numeric value.
+
+A struct groups named fields. An enum defines one of several variants. A trait describes behavior that types can implement. Generic parameters allow functions and types to work with multiple types while retaining compile-time checks. Pattern matching with match handles enum variants and other patterns.
+
+A vector Vec<T> is a growable sequence. A String is an owned, growable UTF-8 string. A slice borrows a contiguous region of a collection. Rust strings are UTF-8, so indexing a String by an integer is not allowed because a byte index may not be a character boundary. Use iterators, chars, or byte access according to the task.
+
+Concurrency can use threads, channels, and synchronization primitives. The type system helps ensure that values shared across threads satisfy the required safety traits. Send indicates that ownership can move between threads. Sync indicates that shared references can be used across threads safely. These traits are important parts of Rust's concurrency model.
+
+Cargo test runs tests. cargo fmt formats source code. cargo clippy reports common style and correctness concerns. A reliable Rust project uses compiler warnings, tests, documentation, and dependency review as part of development.
+
+## C++ PROGRAMMING
+
+C++ is a compiled, general-purpose language used in systems software, games, embedded applications, and performance-sensitive programs. It supports procedural, object-oriented, and generic programming. The language standard defines core semantics, while compilers and standard libraries provide implementations.
+
+A program commonly begins execution in main:
+#include <iostream>
+int main() {
+    int value = 42;
+    std::cout << value << '\n';
+    return 0;
+}
+The include directive makes declarations from a header available. std::cout writes to standard output. The return value from main communicates a process status.
+
+C++ has built-in types such as bool, char, int, double, and pointers. A variable has a type that constrains the operations allowed on it. const prevents modification through a particular name or access path. auto asks the compiler to deduce a type from an initializer. References provide aliases to existing objects and must be initialized.
+
+A pointer stores an address. A null pointer does not point to an object. Raw pointers are useful in low-level interfaces, but ownership should be explicit. Modern C++ commonly uses std::unique_ptr for exclusive ownership and std::shared_ptr for shared ownership. Prefer automatic storage and standard containers over manual allocation where possible. Avoid accessing objects after their lifetime ends.
+
+std::vector<T> is a dynamic contiguous sequence. std::string stores text as a sequence of char elements. std::array<T, N> stores a fixed-size sequence. std::map stores ordered key-value pairs, while std::unordered_map uses hashing. Choose a container based on required operations and complexity.
+
+A function has a return type, a name, parameters, and a body. Function overloading permits several functions with the same name but different parameter lists. A class combines data and member functions. public, protected, and private control access. A constructor establishes a valid initial state. A destructor releases owned resources. RAII ties resource lifetime to object lifetime.
+
+Inheritance models an is-a relationship when substitutability is valid. Virtual functions enable dynamic dispatch. A pure virtual function makes a class abstract. Composition models a has-a relationship and is often easier to maintain than deep inheritance. Templates support generic code and are checked at compile time.
+
+Exceptions can report failures, but not every project uses exceptions. std::optional represents a possibly absent value. std::variant represents one value from a set of alternatives. std::expected, available in modern standards, represents either a value or an error. Use clear error-handling conventions consistently.
+
+Undefined behavior means the language standard imposes no requirements on the program's behavior for that operation. Examples include certain out-of-bounds accesses and invalid lifetime use. Compiler optimizations may make undefined behavior especially difficult to diagnose. Enable warnings, use sanitizers where available, and write tests.
+
+A build system such as CMake can describe targets, source files, and dependencies. A compiler translates source code into object code and executables. Debug builds usually preserve more information and enable checks; release builds enable optimizations. Benchmark realistic workloads before optimizing.
+
+## C# PROGRAMMING
+
+C# is a modern, statically typed, managed programming language commonly used with .NET. A .NET application is built from source code, assemblies, runtime libraries, and project configuration. The dotnet command-line tool can create, build, test, and run projects.
+
+A variable has a declared or inferred static type. Common types include int, long, double, decimal, bool, char, and string. The string type represents immutable text. Nullable reference types help express whether a reference may be null, when enabled in a project. Value types usually contain their values directly; reference-type variables refer to objects.
+
+Example:
+using System;
+class Program
+{
+    static void Main()
+    {
+        int count = 3;
+        Console.WriteLine($"Count: {count}");
+    }
+}
+The Main method is an application entry point in this traditional form. String interpolation inserts expressions into a string.
+
+An if statement selects code based on a Boolean expression. switch selects among patterns or values. for, foreach, while, and do loops repeat code. foreach is convenient for iterating over collections without manually managing an index.
+
+A method defines an operation. Parameters pass information into a method, and a return value sends a result to the caller. Access modifiers include public, private, protected, and internal. A class defines reference-type objects. A struct defines a value type. A record is useful for data-oriented types with value-based equality semantics.
+
+Properties expose controlled access to data:
+public sealed class Person
+{
+    public string Name { get; init; }
+    public int Age { get; }
+
+    public Person(string name, int age)
+    {
+        Name = name;
+        Age = age;
+    }
+}
+The init accessor allows initialization while restricting later assignment. Validation should be added when the class requires constraints on its state.
+
+An interface defines a contract that implementing types provide. Inheritance allows a class to derive from a base class. Composition uses other objects as fields or services. Prefer interfaces and composition when they reduce coupling and make testing easier.
+
+Generics allow classes and methods to work with types while preserving static type checking. List<T> is a growable sequence. Dictionary<TKey, TValue> maps keys to values. IEnumerable<T> represents a sequence that can be iterated. LINQ provides query operations such as Where, Select, and OrderBy. Deferred LINQ queries may execute when enumerated, so understand when work actually occurs.
+
+Exceptions represent exceptional failures. try, catch, and finally control exception handling. Do not use exceptions as ordinary control flow. Dispose objects that own unmanaged resources or implement IDisposable. The using statement ensures disposal at the end of a scope.
+
+async and await support asynchronous operations. Asynchronous code can improve responsiveness and I/O scalability, but it does not automatically make CPU-bound work faster. Task represents an asynchronous operation. Avoid blocking asynchronous code with .Result or .Wait when it can cause deadlocks or thread starvation.
+
+Unit tests verify behavior. Dependency injection supplies dependencies from outside a class. Logging records events and failures. Configuration should keep environment-specific settings separate from source code. Secrets belong in an appropriate secret store, not in a public repository.
+
+## HISTORY — ИСТОРИЯ
+
+История изучает прошлое человеческих обществ на основе источников. К историческим источникам относятся письменные документы, материальные предметы, изображения, устные свидетельства и данные естественных наук. Историк проверяет происхождение источника, время его создания, автора, аудиторию, цель и возможную предвзятость. Один источник редко даёт полную картину события.
+
+Археология исследует прошлое по материальным остаткам деятельности человека. Письменные источники особенно полезны для изучения государств, законов, торговли и политических событий, но грамотность в разные эпохи была распространена неравномерно. Поэтому отсутствие письменного свидетельства не доказывает отсутствие самого явления.
+
+Неолитическая революция — условное название перехода многих обществ от преимущественно присваивающего хозяйства к земледелию и скотоводству. Этот переход происходил в разных регионах в разное время и не был единым событием. Производство пищи способствовало росту оседлых поселений, изменению труда, накоплению запасов и появлению новых форм социальной организации.
+
+Первые города и государства возникали в разных регионах, в том числе в Месопотамии, долине Нила, долине Инда и Китае. Развитие ирригации, торговли, ремёсел, письменности и управления было важным для некоторых ранних государств. Нельзя объяснять все древние цивилизации одной причиной: природные условия, институты и исторические обстоятельства различались.
+
+Античная Греция состояла из множества полисов с различными политическими устройствами. Афины известны развитием особой формы гражданского участия, которая не распространялась на всех жителей. Спарта имела иные военные и общественные институты. Греческие философы и математики внесли значительный вклад в развитие логики, естествознания и политической мысли.
+
+Римская история включает царский период, республику и империю. Римское право, инженерное дело, городская инфраструктура и латинский язык оказали долговременное влияние на Европу и Средиземноморье. Западная Римская империя прекратила существование как единая императорская власть в V веке, тогда как Восточная Римская империя продолжалась ещё много столетий.
+
+Средневековье — широкий период, границы которого зависят от региона и исследовательской задачи. В Европе существовали феодальные отношения, города, монастыри, королевства и торговые сети. Византия сохраняла римские государственные традиции, а исламский мир стал важным центром науки, торговли и перевода текстов. Средневековую историю нельзя сводить только к европейскому опыту.
+
+Эпоха Возрождения сопровождалась обновлением интереса к античному наследию, развитию искусства, науки и гуманистической мысли в ряде европейских регионов. Великие географические экспедиции расширили контакты между континентами, но также сопровождались завоеваниями, колониальным насилием, эпидемиями и принудительным трудом. Исторический анализ должен учитывать позиции разных обществ.
+
+Научная революция изменила методы изучения природы. Наблюдение, измерение, эксперимент и математическое описание стали важными элементами науки. Просвещение включало разнообразные философские и политические движения, обсуждавшие разум, образование, права и устройство государства.
+
+Промышленная революция началась в Великобритании и постепенно распространилась на другие регионы. Механизация производства, использование новых источников энергии, развитие транспорта и фабричной системы изменили экономику и повседневную жизнь. Одновременно возникали тяжёлые условия труда, загрязнение окружающей среды и социальные конфликты.
+
+История XIX и XX веков включает национальные движения, империализм, индустриализацию, мировые войны, революции, деколонизацию, холодную войну и развитие международных организаций. Причины крупных конфликтов обычно сложны и включают политические, экономические, идеологические и социальные факторы. Историк должен отличать документированный факт от интерпретации.
+
+## BIOLOGY — БИОЛОГИЯ
+
+Биология изучает живые системы, их строение, функции, происхождение, развитие, разнообразие и взаимодействия со средой. Живые организмы состоят из клеток. Клеточная теория утверждает, что клетка является основной структурной и функциональной единицей жизни, все организмы состоят из одной или нескольких клеток, а новые клетки возникают из уже существующих клеток.
+
+Прокариотические клетки не имеют оформленного ядра. Их генетический материал находится в области цитоплазмы, называемой нуклеоидом. Бактерии и археи относятся к прокариотам. Эукариотические клетки имеют ядро и мембранные органоиды. К эукариотам относятся животные, растения, грибы и многие одноклеточные организмы.
+
+Клеточная мембрана состоит главным образом из липидного бислоя с белками. Она отделяет клетку от окружающей среды и регулирует транспорт веществ. Диффузия — перемещение частиц по градиенту концентрации. Осмос — движение воды через избирательно проницаемую мембрану. Активный транспорт требует энергии и может перемещать вещества против градиента.
+
+ДНК — молекула, хранящая наследственную информацию. Её структура обычно представляет собой двойную спираль из двух комплементарных цепей. Нуклеотид состоит из сахара, фосфатной группы и азотистого основания. В ДНК используются основания аденин, тимин, гуанин и цитозин. В РНК вместо тимина обычно присутствует урацил.
+
+Ген — участок генетического материала, участвующий в формировании функционального продукта. Экспрессия генов включает транскрипцию и, для кодирующих белок генов, трансляцию. При транскрипции синтезируется РНК на матрице ДНК. При трансляции рибосома использует информацию матричной РНК для сборки полипептида из аминокислот.
+
+Митоз — тип деления ядра эукариотической клетки, обеспечивающий распределение хромосом между дочерними ядрами. Мейоз связан с образованием клеток с уменьшенным набором хромосом и генетической рекомбинацией. У многих организмов мейоз участвует в половом размножении. Ошибки распределения хромосом могут приводить к нарушениям развития.
+
+Эволюция — изменение наследуемых характеристик популяций на протяжении поколений. Естественный отбор действует, когда наследуемые различия связаны с различиями в выживании и репродуктивном успехе в конкретной среде. Другие эволюционные процессы включают мутации, генетический дрейф и поток генов. Эволюция не имеет заранее заданной цели.
+
+Экосистема включает сообщество организмов и неживую среду, с которой оно взаимодействует. Продуценты преобразуют энергию, например с помощью фотосинтеза. Консументы получают органическое вещество, питаясь другими организмами. Редуценты участвуют в разложении органики и возвращении веществ в круговорот. Энергия проходит через трофические уровни, а вещества многократно циркулируют.
+
+Фотосинтез использует световую энергию для образования органических веществ из углекислого газа и воды; при кислородном фотосинтезе выделяется кислород. Клеточное дыхание включает реакции, в которых энергия органических молекул используется для синтеза АТФ. Фотосинтез и дыхание связаны с круговоротом углерода, но происходят в разных клеточных структурах и имеют разные функции.
+
+Органы животных выполняют специализированные функции. Пищеварительная система перерабатывает пищу и обеспечивает всасывание питательных веществ. Дыхательная система участвует в газообмене. Кровеносная система переносит газы, питательные вещества и сигнальные молекулы. Нервная и эндокринная системы координируют работу организма. Иммунная система распознаёт многие угрозы и участвует в защите.
+
+Научное исследование в биологии требует проверяемых гипотез, контроля переменных, достаточного числа наблюдений и корректного анализа. Корреляция сама по себе не доказывает причинность. Результаты эксперимента следует интерпретировать с учётом метода, выборки и ограничений.
+
+## MATHEMATICS — МАТЕМАТИКА
+
+Математика изучает числа, структуры, пространства, изменения и логические отношения. Натуральные числа используются для счёта. Целые числа включают отрицательные числа, ноль и положительные числа. Рациональные числа представимы в виде дроби целых чисел с ненулевым знаменателем. Действительные числа включают рациональные и иррациональные числа.
+
+Арифметические операции включают сложение, вычитание, умножение и деление. Приоритет операций задаёт порядок вычислений: сначала скобки, затем степени и корни, затем умножение и деление, после этого сложение и вычитание. Операции одинакового приоритета обычно выполняются слева направо, если правила записи не задают иное.
+
+Дробь a/b означает отношение числителя a к ненулевому знаменателю b. Чтобы сложить дроби с разными знаменателями, их приводят к общему знаменателю. Например, 1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2. Десятичная запись является другой формой представления некоторых рациональных чисел.
+
+Процент — одна сотая часть величины. p процентов от числа x вычисляются как x умножить на p и разделить на 100. Если цена 80 единиц увеличилась на 10 процентов, новая цена равна 80 умножить на 1,10, то есть 88. Последовательные процентные изменения применяются к текущему значению, поэтому увеличение на 10 процентов и последующее уменьшение на 10 процентов не возвращают исходное число.
+
+Степень a в степени n означает произведение n множителей a для положительного целого n. При ненулевом a нулевая степень равна единице. Квадратный корень из неотрицательного числа — неотрицательное число, квадрат которого равен исходному. Уравнение — равенство с неизвестными. Решение уравнения — значение, при котором равенство истинно.
+
+Линейное уравнение одной переменной можно привести к виду ax + b = 0. Если a не равно нулю, решение равно x = -b/a. Квадратное уравнение имеет вид ax² + bx + c = 0, где a не равно нулю. Дискриминант D = b² - 4ac определяет число действительных корней: два при D больше нуля, один при D равен нулю, и ни одного при D меньше нуля.
+
+Функция сопоставляет каждому элементу области определения ровно один элемент области значений. График функции визуализирует пары аргумента и значения. Линейная функция y = kx + b имеет постоянный наклон k и пересечение с осью y в точке b. Квадратичная функция y = ax² + bx + c имеет график в форме параболы.
+
+Среднее арифметическое набора чисел равно сумме значений, делённой на их количество. Медиана — центральное значение упорядоченного набора или среднее двух центральных значений при чётном количестве элементов. Мода — наиболее часто встречающееся значение. Размах равен разности максимального и минимального значений. Эти показатели описывают разные свойства данных.
+
+Вероятность события в классической модели равновозможных исходов равна числу благоприятных исходов, делённому на общее число исходов. Вероятность лежит от нуля до единицы. Ноль соответствует невозможному событию, единица — достоверному событию. Реальные вероятностные модели требуют обоснования предположений о случайности и равновозможности.
+
+Доказательство — логическая последовательность рассуждений, устанавливающая истинность утверждения из принятых предпосылок. Пример, даже очень большой набор примеров, обычно не заменяет доказательство общего утверждения. Контрпример опровергает универсальное утверждение одним случаем, в котором оно не выполняется.
+
+## GEOMETRY — ГЕОМЕТРИЯ
+
+Геометрия изучает свойства фигур, расстояния, углы, площади, объёмы и пространственные отношения. Точка не имеет размера. Прямая бесконечна в обоих направлениях. Отрезок является частью прямой между двумя концами. Луч имеет начало и продолжается бесконечно в одном направлении.
+
+Угол образуется двумя лучами с общим началом. Угол измеряется в градусах или радианах. Прямой угол равен 90 градусам, развёрнутый — 180 градусам, полный — 360 градусам. Смежные углы в сумме дают 180 градусов. Вертикальные углы равны.
+
+Параллельные прямые в одной плоскости не пересекаются. Перпендикулярные прямые образуют прямой угол. При пересечении двух прямых образуются вертикальные и смежные углы. Если параллельные прямые пересечены секущей, соответствующие и накрест лежащие углы равны.
+
+Треугольник — многоугольник с тремя сторонами. Сумма внутренних углов любого евклидова треугольника равна 180 градусам. По сторонам треугольники бывают равносторонними, равнобедренными и разносторонними. По углам они бывают остроугольными, прямоугольными и тупоугольными. В равнобедренном треугольнике углы при основании равны.
+
+Теорема Пифагора применима к прямоугольному треугольнику. Если катеты равны a и b, а гипотенуза равна c, то a² + b² = c². Например, при катетах 3 и 4 гипотенуза равна 5, поскольку 9 + 16 = 25. Обратная теорема позволяет установить прямой угол, если квадрат наибольшей стороны равен сумме квадратов двух других сторон.
+
+Периметр многоугольника равен сумме длин его сторон. Площадь прямоугольника равна произведению длины на ширину. Площадь треугольника равна половине произведения основания на соответствующую высоту. Площадь круга равна πr², а длина окружности равна 2πr, где r — радиус.
+
+Подобные фигуры имеют равные соответствующие углы и пропорциональные соответствующие стороны. Коэффициент подобия показывает, во сколько раз изменяются линейные размеры. Площади подобных фигур относятся как квадрат коэффициента подобия. Объёмы подобных тел относятся как куб коэффициента подобия.
+
+Окружность — множество точек плоскости, равноудалённых от центра. Радиус соединяет центр с точкой окружности. Диаметр проходит через центр и равен двум радиусам. Хорда соединяет две точки окружности. Касательная касается окружности в одной точке и перпендикулярна радиусу, проведённому в точку касания.
+
+В пространстве прямоугольный параллелепипед имеет объём V = abc, где a, b и c — его измерения. Объём куба равен a³. Объём цилиндра равен πr²h. Объём призмы равен площади основания, умноженной на высоту. Объём пирамиды равен одной трети произведения площади основания на высоту.
+
+Координатная плоскость задаётся двумя перпендикулярными осями. Точка имеет координаты (x, y). Расстояние между точками (x1, y1) и (x2, y2) равно квадратному корню из суммы квадратов разностей координат. Координаты помогают связывать геометрию с алгеброй.
+
+## PHYSICS — ФИЗИКА
+
+Физика изучает материю, энергию, движение, взаимодействия и фундаментальные закономерности природы. Физическая величина имеет числовое значение и единицу измерения. Международная система единиц SI включает семь основных единиц: метр, килограмм, секунду, ампер, кельвин, моль и канделу. Единицы производных величин выражаются через основные единицы.
+
+Положение тела описывается относительно выбранной системы отсчёта. Путь — длина траектории, а перемещение — вектор от начального положения к конечному. Средняя скорость по пути равна пройденному пути, делённому на время. Средняя векторная скорость равна перемещению, делённому на время. Ускорение характеризует изменение скорости за единицу времени.
+
+При равномерном прямолинейном движении скорость постоянна, а координата изменяется линейно со временем. Для такого движения x = x0 + vt, где x0 — начальная координата, v — постоянная скорость, t — время. При постоянном ускорении скорость выражается формулой v = v0 + at, а координата — x = x0 + v0t + at²/2.
+
+Законы Ньютона описывают движение тел в классической механике. Первый закон утверждает, что тело сохраняет состояние покоя или равномерного прямолинейного движения, если равнодействующая сил равна нулю. Второй закон в простом случае постоянной массы записывается F = ma. Третий закон говорит, что силы взаимодействия двух тел равны по модулю и противоположны по направлению и приложены к разным телам.
+
+Сила измеряется в ньютонах. Масса характеризует инертные свойства тела и измеряется в килограммах. Вес связан с действием гравитации и условиями опоры или подвеса; он не тождествен массе. Вблизи поверхности Земли сила тяжести приблизительно равна mg, где g — ускорение свободного падения, если сопротивлением воздуха можно пренебречь.
+
+Работа постоянной силы равна произведению силы на перемещение и косинус угла между ними: A = Fs cos θ. Кинетическая энергия тела массой m со скоростью v равна mv²/2. Потенциальная энергия вблизи поверхности Земли относительно выбранного нулевого уровня равна mgh. В изолированной системе полная энергия сохраняется, хотя может переходить из одной формы в другую.
+
+Импульс тела равен произведению массы на скорость. В замкнутой системе суммарный импульс сохраняется при отсутствии внешней равнодействующей силы. Закон сохранения импульса полезен при анализе столкновений. При этом кинетическая энергия сохраняется не во всех столкновениях: в неупругих столкновениях часть механической энергии переходит в другие формы.
+
+Давление равно силе, действующей перпендикулярно поверхности, делённой на площадь поверхности. Единица давления — паскаль. В покоящейся жидкости давление растёт с глубиной и зависит от плотности жидкости, ускорения свободного падения и глубины. Закон Архимеда описывает выталкивающую силу, равную весу вытесненной жидкости или газа.
+
+Температура характеризует тепловое состояние системы. Теплота — энергия, передаваемая из-за разности температур. Теплопередача происходит через теплопроводность, конвекцию и излучение. Внутренняя энергия связана с микроскопическим движением и взаимодействием частиц. Первый закон термодинамики выражает сохранение энергии для термодинамической системы с учётом теплоты и работы.
+
+Волна переносит энергию и импульс, не обеспечивая обязательного переноса вещества на большие расстояния. Основные характеристики периодической волны — амплитуда, период, частота, длина волны и скорость распространения. Частота равна обратной величине периода. Для волны, распространяющейся с постоянной скоростью, v = fλ.
+
+Звук — механическая волна, распространяющаяся в материальной среде. В вакууме звук не распространяется. Свет в вакууме распространяется с постоянной скоростью c. В оптике отражение описывается равенством угла падения и угла отражения относительно нормали. Преломление связано с изменением скорости волны при переходе между средами.
+
+Электрический заряд бывает положительным и отрицательным. Одноимённые заряды отталкиваются, разноимённые притягиваются. Электрический ток — упорядоченное движение электрически заряженных частиц. Сила тока равна заряду, проходящему через поперечное сечение за единицу времени. Закон Ома для участка цепи записывается U = IR при выполнении условий применимости модели.
+
+Электрическая мощность в простом постоянном режиме равна P = UI. Электрическая энергия зависит от мощности и времени работы. Последовательное соединение имеет одинаковый ток во всех элементах, а параллельное соединение имеет одинаковое напряжение на ветвях. Реальные электрические цепи требуют учёта сопротивления проводников, нагрева, источников и защитных устройств.
+
+Научная физическая модель имеет область применимости. Классическая механика хорошо описывает многие макроскопические движения при скоростях, существенно меньших скорости света. Теория относительности нужна для описания высоких скоростей и гравитации в соответствующих режимах. Квантовая физика описывает явления на атомных и субатомных масштабах. Модель следует выбирать в соответствии с условиями задачи.
+
+## SCIENTIFIC METHOD AND STUDY SKILLS — НАУЧНЫЙ МЕТОД
+
+Научное знание строится на наблюдениях, измерениях, логических рассуждениях и проверяемых гипотезах. Гипотеза должна допускать проверку и потенциальное опровержение. Эксперимент должен быть описан достаточно подробно, чтобы другие исследователи могли оценить метод и попытаться воспроизвести результат.
+
+Независимая переменная — фактор, который исследователь изменяет или сравнивает. Зависимая переменная — измеряемый результат. Контролируемые переменные — условия, которые стараются сохранять одинаковыми. Контрольная группа или контрольное условие помогают понять, связано ли наблюдаемое изменение с изучаемым фактором.
+
+Измерение всегда имеет неопределённость. Точность и правильность измерения — не одно и то же. Повторные измерения помогают оценить разброс. Значащие цифры отражают разумную точность записи результата. График может показать тенденцию, но выбор масштаба осей и способ обработки данных влияет на восприятие.
+
+Корреляция означает статистическую связь между переменными, но сама по себе не доказывает причинность. Возможны обратная причинность, смешивающий фактор или случайная связь. Для причинного вывода необходим подходящий исследовательский дизайн и анализ альтернативных объяснений.
+
+Для изучения программирования полезно чередовать чтение, самостоятельное написание кода, отладку и тестирование. Пример кода следует запускать и изменять, чтобы проверить понимание. Ошибка компиляции или исключение — это информация о нарушенном условии, а не повод скрывать проблему. Хорошее решение объясняет предположения и проверяет граничные случаи.
+
+Для математики полезно записывать определения, решать задачи разной сложности и проверять результат обратной подстановкой или независимым способом. Для естественных наук важно различать наблюдение, модель, закон, теорию и гипотезу. Научная теория — не догадка, а хорошо обоснованная объяснительная система, согласующаяся с большим массивом свидетельств.
+
+# END OF ORIGINAL STARTER CORPUS
