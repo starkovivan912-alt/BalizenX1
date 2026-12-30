@@ -1,8 +1,8 @@
 # BalizenX1
 
-BalizenX1 is an experimental language model built from scratch with PyTorch.
+BalizenX1 is an experimental bilingual language model built from scratch with PyTorch.
 
-The repository starts with a small decoder-only Transformer. It does not load pretrained model weights, tokenizers, or model checkpoints. The tokenizer in this first baseline maps UTF-8 bytes directly to token IDs (0–255), so there is no external tokenizer vocabulary.
+The repository starts with a small decoder-only Transformer. It does not load pretrained model weights, tokenizers, or model checkpoints. The tokenizer maps UTF-8 bytes directly to token IDs (0–255), so there is no external tokenizer vocabulary.
 
 ## Status
 
@@ -10,11 +10,19 @@ The repository starts with a small decoder-only Transformer. It does not load pr
 
 - Decoder-only Transformer with causal self-attention
 - Byte-level UTF-8 tokenizer
-- Training from plain-text files created and curated by the project
+- Original Russian and English starter corpus
+- Separate bilingual validation text
+- Conversation behavior and safety policy specifications
 - Checkpoint save/load and text generation
-- Small default configuration intended for experiments on GPUs with limited VRAM
 
-This is a research baseline, not a capable general-purpose assistant yet. Useful language ability requires substantial, carefully curated training data and compute.
+This is a research baseline, not a capable general-purpose assistant yet. The included corpus is small and intended for pipeline tests and initial experiments. It is not sufficient to produce broad language competence or reliable instruction following.
+
+## Behavior and safety
+
+- [Conversation behavior rules](docs/BEHAVIOR.md)
+- [Safety policy](docs/SAFETY.md)
+
+These documents describe intended behavior. **They are not an enforced safety filter.** The current training code performs next-byte language modeling; it does not implement instruction fine-tuning, moderation, or policy enforcement. A production assistant needs a separately implemented and tested input/output safety layer, plus a much larger, lawfully sourced dataset.
 
 ## Requirements
 
@@ -31,14 +39,13 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-## Prepare your own training data
+## Training data
 
-Create UTF-8 plain-text files:
+The repository includes:
+- `data/train.txt`: original bilingual starter text
+- `data/val.txt`: separate validation text
 
-- `data/train.txt`
-- `data/val.txt`
-
-Keep the data legally usable, accurately sourced, and free of private or sensitive information. Do not include material unless you have permission or a suitable license. Validation text should be separate from training text.
+For meaningful language ability, expand the corpus with diverse, high-quality Russian and English material that you have the right to use. Keep sources documented, remove duplicates, exclude private or sensitive information, and keep validation data separate from training data. Do not add copyrighted material unless you have permission or a suitable license.
 
 ## Train
 
@@ -61,7 +68,8 @@ python -m balizen.generate --checkpoint checkpoints/latest.pt --prompt "Hello"
 ```text
 balizen/       Model, byte tokenizer, training and generation code
 configs/       Model and training configuration
-data/          Your local training text (not committed)
+data/          Bilingual starter corpus and validation text
+docs/          Behavior and safety specifications
 checkpoints/   Local model checkpoints (not committed)
 tests/         Automated tests
 ```
