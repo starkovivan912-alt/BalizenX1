@@ -98,3 +98,14 @@ tests/         Automated tests
 ## License and usage
 
 The source code license and the model-weights/data terms must be decided separately before public distribution. Training data may have terms that differ from this code repository. No third-party model weights are used by this project.
+
+
+## Practice examples and validation split
+
+Training also includes:
+- `data/practice_solutions_ru_en.txt`: worked problems and code examples for Python, Rust, C++, C#, mathematics, geometry, physics, biology, history, and scientific reasoning.
+- `data/extended_subjects_ru_en.txt`: additional bilingual notes covering grammar, data structures, language concepts, history methods, biology, mathematics, geometry, and physics.
+
+The held-out evaluation material is stored separately in `data/validation_subjects_ru_en.txt`. The base configuration includes it in `val_path`, not `train_path`. Keep validation files out of every training list; using them for gradient updates would contaminate the evaluation. The validation set is still a small hand-written starter set, not a statistically representative benchmark. Add many independently reviewed examples before drawing strong conclusions about generalization.
+
+The practice file contains worked solutions to illustrate reasoning, not just final answers. Code examples are educational and should be run and tested in the relevant language version before use in production.
