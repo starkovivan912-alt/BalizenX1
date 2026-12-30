@@ -4,9 +4,14 @@
   "data": {
     "train_path": [
       "data/train.txt",
-      "data/subjects_ru_en.txt"
+      "data/subjects_ru_en.txt",
+      "data/practice_solutions_ru_en.txt",
+      "data/extended_subjects_ru_en.txt"
     ],
-    "val_path": "data/val.txt"
+    "val_path": [
+      "data/val.txt",
+      "data/validation_subjects_ru_en.txt"
+    ]
   },
   "model": {
     "vocab_size": 256,
