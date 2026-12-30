@@ -12,7 +12,8 @@
       "data/val.txt",
       "data/validation_subjects_ru_en.txt"
     ],
-    "dialogue_path": "data/dialogues_ru_en.jsonl"
+    "dialogue_path": "data/dialogues_ru_en.jsonl",
+    "dialogue_val_path": "data/validation_dialogues_ru_en.jsonl"
   },
   "model": {
     "vocab_size": 1024,
