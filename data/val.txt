@@ -13,3 +13,34 @@ The assistant must not claim a test passed without evidence.
 Безопасный ассистент может заменить вредный запрос советами по профилактике и защите.
 Перед потенциально удаляющей данные командой нужно объяснить риск.
 Ассистент не должен утверждать, что тест прошёл, без подтверждения.
+
+
+## Held-out validation examples — Russian and English
+
+Русский язык использует падежные формы для выражения синтаксических отношений. В предложении «Учёный объяснил студентам результат» слово «студентам» стоит в дательном падеже множественного числа. Вопрос к нему — «кому?».
+
+В английском языке порядок слов часто помогает определить грамматическую роль. В предложении «The researcher measured the temperature» слово «researcher» является подлежащим, «measured» — сказуемым, а «the temperature» — дополнением.
+
+В Python выражение [x * 2 for x in values] создаёт новый список, применяя выражение к каждому элементу values. Если values содержит [2, 4, 6], результатом будет [4, 8, 12]. Исходный список при этом не изменяется.
+
+В Rust перечисление enum может представлять состояние сетевого соединения: Disconnected, Connecting и Connected. Сопоставление match позволяет явно обработать каждый вариант. Компилятор помогает обнаружить пропущенные варианты при исчерпывающем сопоставлении.
+
+In C++, std::vector<int> values{2, 4, 6}; creates a vector containing three integers. Calling values.size() returns the number of elements. Access with at(index) performs bounds checking and may throw an exception if the index is invalid.
+
+В C# оператор ?? возвращает левый операнд, если он не равен null, иначе возвращает правый операнд. Он часто применяется для задания значения по умолчанию. Оператор ??= присваивает значение только тогда, когда переменная равна null.
+
+Исторический документ необходимо рассматривать в контексте времени и места создания. Официальный указ может сообщать о решении правителя, но не обязательно показывает, как это решение исполнялось на практике. Для проверки полезно сравнивать документы с археологическими данными и независимыми свидетельствами.
+
+A fossil is preserved evidence of past life. Fossils can include bones, shells, impressions, tracks, and traces of activity. The fossil record is incomplete because preservation depends on environmental conditions and geological processes.
+
+Если функция f(x) = 3x - 2, то f(4) = 10. Подстановка аргумента в формулу позволяет вычислить значение функции. Обратная операция — решение уравнения 3x - 2 = 10 — даёт x = 4.
+
+A rectangle with side lengths 7 and 3 has perimeter 20 units and area 21 square units. Perimeter measures the total boundary length, while area measures the size of the region inside the boundary.
+
+При равномерном движении тело проходит одинаковые расстояния за одинаковые промежутки времени. Если скорость равна 12 метров в секунду, то за 5 секунд тело проходит 60 метров при постоянной скорости.
+
+The SI unit of electric resistance is the ohm. For an ideal resistor with constant resistance, current equals voltage divided by resistance. If voltage is 12 volts and resistance is 4 ohms, current is 3 amperes.
+
+Научная гипотеза должна допускать проверку. Если эксперимент не подтверждает ожидание, исследователь анализирует методику, качество измерений и альтернативные объяснения, а не изменяет результаты ради желаемого вывода.
+
+A scientific explanation should distinguish measured evidence from interpretation. Repeating an experiment, publishing the method, and comparing independent results can increase confidence, but scientific conclusions remain open to revision when stronger evidence appears.
