@@ -38,6 +38,7 @@ def main() -> None:
     output = model.generate(
         context, max_new_tokens=args.max_new_tokens,
         temperature=args.temperature, top_k=args.top_k,
+        eos_token_id=tokenizer.eos_token_id,
     )
     generated = tokenizer.decode(output[0].tolist())
     print(moderate_generation(args.prompt, generated))
