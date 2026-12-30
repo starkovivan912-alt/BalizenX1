@@ -76,6 +76,27 @@ python -m balizen.train --config configs/base.json
 
 The trainer writes checkpoints to `checkpoints/`.
 
+## Console chat
+
+After training, start an interactive terminal conversation:
+
+```bash
+python -m balizen.chat --checkpoint checkpoints/latest.pt
+```
+
+In Google Colab, run the same command in a code cell. Use `/reset` to clear the
+conversation and `/exit` to stop it. Optional settings:
+
+```bash
+python -m balizen.chat --checkpoint checkpoints/latest.pt --max-new-tokens 160 --temperature 0.8 --top-k 40
+```
+
+The current model is a small next-byte language model, not an instruction-tuned
+chat assistant. Its short context window (128 bytes) and limited training corpus
+mean replies may be incoherent, repetitive, or incorrect. The chat interface
+does not change the model's underlying capabilities; baseline phrase moderation
+is not production-grade safety protection.
+
 ## Generate
 
 After training:
