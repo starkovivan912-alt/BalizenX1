@@ -19,6 +19,10 @@ class BPETokenizer:
 
     @property
     def vocab_size(self) -> int:
+        return len(self._vocab) + 1
+
+    @property
+    def eos_token_id(self) -> int:
         return len(self._vocab)
 
     @staticmethod
@@ -94,6 +98,7 @@ class BPETokenizer:
         return {
             "type": "byte_bpe",
             "vocab_size": self.vocab_size,
+            "eos_token_id": self.eos_token_id,
             "merges": [[left.hex(), right.hex()] for left, right in self.merges],
         }
 
