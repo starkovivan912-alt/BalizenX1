@@ -41,6 +41,7 @@ def reply(model, tokenizer, history, user_text, device, max_new_tokens, temperat
         max_new_tokens=max_new_tokens,
         temperature=temperature,
         top_k=top_k if top_k > 0 else None,
+        eos_token_id=tokenizer.eos_token_id,
     )
     return tokenizer.decode(output[0, context.shape[1]:].tolist()).strip()
 
