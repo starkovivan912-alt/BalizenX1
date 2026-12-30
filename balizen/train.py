@@ -72,7 +72,7 @@ def get_dialogue_batch(
         item = random.choice(dialogues)
         prompt_text = f"### Пользователь:\n{item['prompt'].strip()}\n### Balizen:\n"
         prompt_ids = tokenizer.encode(prompt_text)
-        answer_ids = tokenizer.encode(item["response"].strip() + "\n")
+        answer_ids = tokenizer.encode(item["response"].strip() + "\n") + [tokenizer.eos_token_id]
         answer_ids = answer_ids[:block_size]
         prompt_ids = prompt_ids[-max(1, block_size - len(answer_ids)):]
         combined = prompt_ids + answer_ids
