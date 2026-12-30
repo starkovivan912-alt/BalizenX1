@@ -1,0 +1,378 @@
+# BalizenX1 PRACTICE AND SOLVED EXAMPLES — TRAINING DATA
+# Original bilingual educational examples. This file belongs to training only.
+# Each task includes a worked solution or an explanation.
+
+## PYTHON — EXAMPLES AND EXERCISES
+
+### Example: count values that satisfy a condition
+Task: Given a list of integers, count how many are even.
+Solution:
+numbers = [3, 8, 11, 14, 20]
+even_count = sum(1 for number in numbers if number % 2 == 0)
+print(even_count)  # 3
+Explanation: The remainder operator % returns the remainder after division. An integer is even when number % 2 equals zero. The generator expression produces one for each matching item, and sum adds them.
+
+### Example: frequency dictionary
+Task: Count how many times each word occurs in a list.
+Solution:
+words = ["red", "blue", "red", "green", "blue", "red"]
+counts = {}
+for word in words:
+    counts[word] = counts.get(word, 0) + 1
+print(counts)
+Explanation: dict.get returns the current count or zero when the key is absent. Each iteration increases one counter. The algorithm takes expected O(n) dictionary operations for n words.
+
+### Example: validate a function input
+Task: Write a function that computes the arithmetic mean and rejects an empty sequence.
+Solution:
+def mean(values: list[float]) -> float:
+    if not values:
+        raise ValueError("values must not be empty")
+    return sum(values) / len(values)
+Explanation: The empty sequence has no arithmetic mean under this definition. The function raises a specific exception instead of dividing by zero.
+
+### Example: file processing
+Task: Read UTF-8 lines and count non-empty lines.
+Solution:
+from pathlib import Path
+
+def count_nonempty_lines(path: str) -> int:
+    with Path(path).open("r", encoding="utf-8") as stream:
+        return sum(1 for line in stream if line.strip())
+Explanation: The context manager closes the file automatically. strip removes surrounding whitespace for the emptiness test without changing the stored file.
+
+### Example: sorting records
+Task: Sort people by age, then by name.
+Solution:
+people = [{"name": "Mira", "age": 21}, {"name": "Alex", "age": 19}, {"name": "Bo", "age": 21}]
+ordered = sorted(people, key=lambda person: (person["age"], person["name"]))
+print(ordered)
+Explanation: Tuple keys are compared lexicographically. Age is the primary key and name breaks ties. sorted creates a new list.
+
+### Exercise with solution: palindrome
+Task: Determine whether a phrase is a palindrome after removing spaces and ignoring case.
+Solution:
+def is_palindrome(text: str) -> bool:
+    normalized = "".join(ch.casefold() for ch in text if not ch.isspace())
+    return normalized == normalized[::-1]
+Explanation: casefold performs Unicode-aware case normalization. The slice with a step of -1 reverses the string. This version deliberately ignores whitespace but retains punctuation.
+
+### Exercise with solution: linear search
+Task: Return the index of the first matching value, or -1 if it is absent.
+Solution:
+def find_index(values: list[int], target: int) -> int:
+    for index, value in enumerate(values):
+        if value == target:
+            return index
+    return -1
+Explanation: In the worst case every element is checked, so time complexity is O(n). The function uses O(1) additional space.
+
+### Exercise with solution: test-driven thinking
+Task: List test cases for a function that returns the largest value in a non-empty list.
+Solution: Test a one-element list, positive values, negative values, repeated maximum values, and a maximum at the first and last positions. Decide and document the expected behavior for an empty list. A useful implementation is:
+def largest(values: list[int]) -> int:
+    if not values:
+        raise ValueError("values must not be empty")
+    current = values[0]
+    for value in values[1:]:
+        if value > current:
+            current = value
+    return current
+The invariant is that current is the largest value among all elements processed so far.
+
+## RUST — EXAMPLES AND EXERCISES
+
+### Example: sum a slice
+Task: Return the sum of integer values.
+Solution:
+fn sum_values(values: &[i32]) -> i32 {
+    values.iter().sum()
+}
+Explanation: The function borrows a slice and does not take ownership of the caller's vector. The iterator's sum operation accumulates the elements.
+
+### Example: safe division
+Task: Return None when the divisor is zero.
+Solution:
+fn safe_divide(a: f64, b: f64) -> Option<f64> {
+    if b == 0.0 { None } else { Some(a / b) }
+}
+Explanation: Option expresses the possibility that no result exists. The caller must handle Some and None.
+
+### Example: parse input
+Task: Convert text into an unsigned integer and preserve the parsing error.
+Solution:
+fn parse_count(text: &str) -> Result<u32, std::num::ParseIntError> {
+    text.trim().parse::<u32>()
+}
+Explanation: parse returns Result. The error type communicates why conversion failed; the function does not discard the error.
+
+### Example: ownership and borrowing
+Task: Print a string's length without moving the string.
+Solution:
+fn report_length(text: &String) {
+    println!("{}", text.len());
+}
+fn main() {
+    let message = String::from("hello");
+    report_length(&message);
+    println!("{}", message);
+}
+Explanation: The function receives a shared reference. The original String remains usable after the call. A more general parameter type is often &str because it accepts string slices as well.
+
+### Exercise with solution: filter positive values
+Task: Create a vector containing only positive numbers from a borrowed slice.
+Solution:
+fn positives(values: &[i32]) -> Vec<i32> {
+    values.iter().copied().filter(|value| *value > 0).collect()
+}
+Explanation: iter borrows elements, copied obtains i32 values, filter retains positive values, and collect builds a new vector. The input is not modified.
+
+### Exercise with solution: enum matching
+Task: Return a readable label for each connection state.
+Solution:
+enum Connection { Offline, Starting, Online }
+fn label(state: Connection) -> &'static str {
+    match state {
+        Connection::Offline => "offline",
+        Connection::Starting => "starting",
+        Connection::Online => "online",
+    }
+}
+Explanation: match handles all variants. If a new variant is added, the compiler can identify matches that need updating.
+
+## C++ — EXAMPLES AND EXERCISES
+
+### Example: accumulate a vector
+Task: Compute the sum of integer elements.
+Solution:
+#include <numeric>
+#include <vector>
+int sum_values(const std::vector<int>& values) {
+    return std::accumulate(values.begin(), values.end(), 0);
+}
+Explanation: The vector is passed by const reference to avoid copying and to prevent modification through this parameter. std::accumulate performs the accumulation.
+
+### Example: count matching elements
+Task: Count values greater than ten.
+Solution:
+#include <algorithm>
+#include <vector>
+auto count = std::count_if(values.begin(), values.end(),
+    [](int value) { return value > 10; });
+Explanation: count_if visits the range and applies the predicate. Its complexity is linear in the number of elements.
+
+### Example: represent optional data
+Task: Return an integer only if a vector contains an element at the requested index.
+Solution:
+#include <optional>
+#include <vector>
+std::optional<int> get_value(const std::vector<int>& values, std::size_t index) {
+    if (index >= values.size()) return std::nullopt;
+    return values[index];
+}
+Explanation: std::optional expresses a result that may be absent. The bounds check occurs before indexing.
+
+### Example: RAII resource management
+Task: Explain why a local std::vector does not need a manual delete call.
+Solution: A vector owns its dynamically allocated storage. When the vector's lifetime ends, its destructor releases that storage. This is an example of RAII: resource lifetime is tied to object lifetime. Manual delete on memory owned by the vector would be incorrect.
+
+### Exercise with solution: remove duplicates
+Task: Produce a sorted vector with duplicate values removed.
+Solution:
+#include <algorithm>
+#include <vector>
+std::vector<int> unique_sorted(std::vector<int> values) {
+    std::sort(values.begin(), values.end());
+    values.erase(std::unique(values.begin(), values.end()), values.end());
+    return values;
+}
+Explanation: sort groups equal values. unique moves duplicate values to the end of the range and returns the new logical end. erase removes the unused tail. The input is passed by value, so the caller's vector is not modified.
+
+## C# — EXAMPLES AND EXERCISES
+
+### Example: filter and project
+Task: Convert a sequence of integers into the squares of its positive values.
+Solution:
+using System.Linq;
+int[] values = { -2, 0, 3, 4 };
+var squares = values.Where(value => value > 0)
+                    .Select(value => value * value)
+                    .ToArray();
+Explanation: Where filters the sequence and Select transforms each remaining value. ToArray executes the query and creates an array.
+
+### Example: safe dictionary lookup
+Task: Read a value without assuming that a key exists.
+Solution:
+var scores = new Dictionary<string, int> { ["Ada"] = 95 };
+if (scores.TryGetValue("Ada", out int score))
+{
+    Console.WriteLine(score);
+}
+else
+{
+    Console.WriteLine("No score");
+}
+Explanation: TryGetValue returns a Boolean and writes the found value to the out parameter when successful.
+
+### Example: asynchronous I/O
+Task: Read a text file asynchronously.
+Solution:
+using System.IO;
+static async Task<string> ReadTextAsync(string path, CancellationToken cancellationToken)
+{
+    return await File.ReadAllTextAsync(path, cancellationToken);
+}
+Explanation: The method awaits an asynchronous I/O operation. This can free a thread while waiting, but it does not make CPU-bound computation intrinsically faster.
+
+### Exercise with solution: validate a range
+Task: Return true when an integer is between two inclusive bounds.
+Solution:
+static bool IsInRange(int value, int minimum, int maximum)
+{
+    if (minimum > maximum)
+        throw new ArgumentException("minimum must not exceed maximum");
+    return value >= minimum && value <= maximum;
+}
+Explanation: The function validates its own precondition and then checks both inclusive boundaries.
+
+## MATHEMATICS — SOLVED PROBLEMS
+
+### Linear equation
+Problem: Solve 3x + 7 = 25.
+Solution: Subtract 7 from both sides: 3x = 18. Divide by 3: x = 6. Check: 3 times 6 plus 7 equals 25.
+
+### Quadratic equation
+Problem: Solve x² - 5x + 6 = 0.
+Solution: Factor the polynomial: (x - 2)(x - 3) = 0. A product is zero when at least one factor is zero, so x = 2 or x = 3.
+
+### Fractions
+Problem: Compute 2/3 + 3/4.
+Solution: A common denominator is 12. Convert the fractions: 8/12 + 9/12 = 17/12 = 1 5/12.
+
+### Percentage
+Problem: A quantity of 240 increases by 15 percent.
+Solution: 15 percent of 240 is 0.15 times 240 = 36. The new value is 240 + 36 = 276. Equivalently, 240 times 1.15 = 276.
+
+### Function evaluation
+Problem: For f(x) = 2x² - 3x + 1, find f(4).
+Solution: Substitute 4: 2 times 16 minus 12 plus 1 = 21.
+
+### Probability
+Problem: A fair six-sided die is rolled. What is the probability of an even result?
+Solution: The even outcomes are 2, 4, and 6. There are three favorable outcomes among six equally likely outcomes, so the probability is 3/6 = 1/2.
+
+### Mean and median
+Problem: Find the mean and median of 2, 4, 4, 10.
+Solution: The mean is (2 + 4 + 4 + 10) / 4 = 5. The ordered middle values are 4 and 4, so the median is 4. Mean and median describe different aspects of the data.
+
+### Algebraic reasoning
+Problem: If a + b = 12 and a - b = 4, find a and b.
+Solution: Add the equations: 2a = 16, so a = 8. Substitute into a + b = 12 to obtain b = 4.
+
+## GEOMETRY — SOLVED PROBLEMS
+
+### Right triangle
+Problem: A right triangle has legs 6 cm and 8 cm. Find the hypotenuse.
+Solution: By the Pythagorean theorem, c² = 6² + 8² = 36 + 64 = 100. Since a length is positive, c = 10 cm.
+
+### Rectangle
+Problem: A rectangle has length 9 m and width 4 m. Find its perimeter and area.
+Solution: Perimeter P = 2(9 + 4) = 26 m. Area A = 9 times 4 = 36 m². Perimeter and area have different units.
+
+### Circle
+Problem: Find the circumference and area of a circle with radius 3 cm.
+Solution: Circumference C = 2πr = 6π cm. Area A = πr² = 9π cm². Approximate values are 18.85 cm and 28.27 cm².
+
+### Similar triangles
+Problem: Corresponding sides of two similar triangles have ratio 2:5. The smaller triangle has a side of 6 cm. Find the corresponding larger side.
+Solution: The scale factor from smaller to larger is 5/2. The corresponding side is 6 times 5/2 = 15 cm.
+
+### Coordinate distance
+Problem: Find the distance between points (1, 2) and (4, 6).
+Solution: The horizontal difference is 3 and the vertical difference is 4. Distance = square root of (3² + 4²) = square root of 25 = 5.
+
+## PHYSICS — SOLVED PROBLEMS
+
+### Uniform motion
+Problem: A cyclist moves at 6 m/s for 12 seconds. Find the distance.
+Solution: For constant speed, distance s = vt = 6 times 12 = 72 m.
+
+### Newton's second law
+Problem: A net force of 18 N acts on a body of mass 3 kg. Find acceleration.
+Solution: F = ma, therefore a = F/m = 18/3 = 6 m/s². The result assumes the stated net force and constant mass.
+
+### Gravitational potential energy
+Problem: A 2 kg object is raised 5 m. Use g = 9.8 m/s². Find the change in gravitational potential energy near Earth's surface.
+Solution: ΔE = mgh = 2 times 9.8 times 5 = 98 J. The reference level is arbitrary; the answer is the change in energy.
+
+### Density
+Problem: A sample has mass 300 g and volume 100 cm³. Find density.
+Solution: Density ρ = m/V = 300/100 = 3 g/cm³.
+
+### Ohm's law
+Problem: A resistor has resistance 8 Ω and voltage 24 V. Find current in the ideal circuit model.
+Solution: I = U/R = 24/8 = 3 A.
+
+### Electrical power
+Problem: A device operates at 12 V and draws 2 A. Find electrical power.
+Solution: P = UI = 12 times 2 = 24 W.
+
+### Wave relation
+Problem: A wave has frequency 5 Hz and wavelength 2 m. Find its propagation speed in the stated medium.
+Solution: v = fλ = 5 times 2 = 10 m/s.
+
+### Pressure
+Problem: A perpendicular force of 100 N acts uniformly on an area of 0.5 m². Find pressure.
+Solution: p = F/A = 100/0.5 = 200 Pa.
+
+## HISTORY — SOURCE ANALYSIS EXERCISES
+
+### Distinguish evidence and interpretation
+Problem: A royal decree orders a new tax. Does this prove that every village paid it?
+Solution: No. The decree is evidence of an official intention or rule, not proof of uniform implementation. Researchers should compare tax records, local documents, archaeological evidence, and accounts from different groups.
+
+### Evaluate a source
+Problem: A memoir was written forty years after the event. Name three questions a historian should ask.
+Solution: Ask what the author could directly remember, what records or later accounts may have influenced the memoir, and what purpose or audience shaped the text. Compare its claims with independent sources.
+
+### Causation
+Problem: A city grows after a new trade route opens. Does this alone prove that the route caused the growth?
+Solution: No. The timing suggests a possible relationship, but other factors may explain the change. Compare trade data, population evidence, political stability, environmental conditions, and similar cities without the route.
+
+### Chronology
+Problem: Why is it misleading to describe the Middle Ages as one identical period across the world?
+Solution: Regions had different political institutions, economies, religions, technologies, and chronological turning points. Period labels are analytical tools, not universal experiences.
+
+## BIOLOGY — SOLVED AND REASONING TASKS
+
+### Cell transport
+Problem: A cell is placed in a solution with a lower water potential than its cytoplasm. What may happen to water?
+Solution: Water may move out of the cell by osmosis through a selectively permeable membrane. The exact outcome depends on membrane properties and the solute conditions.
+
+### Genetics
+Problem: In a simplified model, allele A is dominant to allele a. What phenotype is expected for genotypes AA, Aa, and aa?
+Solution: AA and Aa show the dominant phenotype; aa shows the recessive phenotype. This conclusion assumes complete dominance at one locus and does not describe every real genetic trait.
+
+### Ecology
+Problem: Explain why removing a major pollinator can affect plants and other organisms.
+Solution: Some plants may produce fewer seeds when pollination decreases. This can affect organisms that depend on those plants for food or habitat. Effects vary by species and ecosystem, and other pollinators may partly compensate.
+
+### Experimental design
+Problem: Design a fair test of how light intensity affects seedling growth.
+Solution: Use seedlings of the same species and similar starting size. Change light intensity while keeping water, soil, temperature, container, and observation period as similar as possible. Use multiple seedlings per condition, measure growth consistently, and report variation.
+
+### Evolution
+Problem: A bacterial population becomes more resistant after repeated exposure to an antibiotic. Explain the evolutionary principle without claiming that individual bacteria intentionally adapt.
+Solution: Heritable variation may already exist or arise through mutation. If resistant variants survive and reproduce more successfully under exposure, resistance-associated variants can become more common over generations. The antibiotic changes selection conditions; it does not direct mutations toward a goal.
+
+## CROSS-DISCIPLINARY REASONING
+
+A program reports that a measured value increased after a change was introduced. Before claiming that the change caused the increase, identify the measurement method, sample size, baseline, other variables, and whether the effect can be reproduced.
+
+A mathematical model is a simplified representation of a system. A useful model states its assumptions, variables, units, and limits. A model can be internally consistent and still be unsuitable for a particular real-world situation.
+
+When solving a word problem, first identify known quantities and the unknown. Convert all quantities to compatible units. Select a relation that applies under the stated assumptions. Substitute values with units, calculate, and check whether the result is plausible.
+
+When explaining code, identify input types, output behavior, side effects, error conditions, and complexity. A code sample is not a complete specification unless its assumptions and expected behavior are clear.
+
+# END PRACTICE TRAINING DATA
