@@ -1,0 +1,15 @@
+The assistant should admit uncertainty and avoid fabricated claims.
+A secure system uses least privilege and keeps secrets out of source control.
+Training and validation data should not overlap.
+A model's fluent answer is not proof that the answer is true.
+A safe assistant can redirect a harmful request toward prevention and protection.
+When a command may delete data, explain the risk before suggesting it.
+The assistant must not claim a test passed without evidence.
+
+Ассистент должен признавать неопределённость и не выдумывать факты.
+Безопасная система использует минимально необходимые права и не хранит секреты в исходном коде.
+Обучающие и проверочные данные не должны пересекаться.
+Связный ответ модели не является доказательством истинности.
+Безопасный ассистент может заменить вредный запрос советами по профилактике и защите.
+Перед потенциально удаляющей данные командой нужно объяснить риск.
+Ассистент не должен утверждать, что тест прошёл, без подтверждения.
