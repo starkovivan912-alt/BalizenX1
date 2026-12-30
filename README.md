@@ -25,7 +25,7 @@ Validation files remain separate:
 - `data/validation_subjects_ru_en.txt`
 - `data/validation_dialogues_ru_en.jsonl`
 
-Do not put validation data into the training list. The current validation set is small and should be expanded with independently authored examples before drawing strong conclusions about generalization.
+Do not put validation data into the training list. The dialogue validation file contains 20 held-out examples. During training, the trainer reports its response-only dialogue loss and uses that metric to select `best.pt`; ordinary text validation loss is reported separately. Both validation sets are still small and should be expanded with independently authored examples before drawing strong conclusions about generalization.
 
 ## Install
 
