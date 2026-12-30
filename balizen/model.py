@@ -116,6 +116,7 @@ class BalizenX1(nn.Module):
         max_new_tokens: int,
         temperature: float = 1.0,
         top_k: int | None = None,
+        eos_token_id: int | None = None,
     ) -> torch.Tensor:
         if temperature <= 0:
             raise ValueError("temperature must be greater than zero")
@@ -133,6 +134,8 @@ class BalizenX1(nn.Module):
                 probabilities = F.softmax(logits, dim=-1)
                 next_token = torch.multinomial(probabilities, num_samples=1)
                 idx = torch.cat((idx, next_token), dim=1)
+                if eos_token_id is not None and torch.all(next_token == eos_token_id):
+                    break
             return idx
         finally:
             self.train(was_training)
