@@ -11,22 +11,23 @@
     "val_path": [
       "data/val.txt",
       "data/validation_subjects_ru_en.txt"
-    ]
+    ],
+    "dialogue_path": "data/dialogues_ru_en.jsonl"
   },
   "model": {
-    "vocab_size": 256,
-    "block_size": 128,
-    "n_embd": 192,
+    "vocab_size": 1024,
+    "block_size": 1024,
+    "n_embd": 128,
     "n_layer": 4,
     "n_head": 4,
-    "dropout": 0.1
+    "dropout": 0.15
   },
   "training": {
-    "batch_size": 16,
-    "max_steps": 2000,
+    "batch_size": 4,
+    "max_steps": 3000,
     "eval_interval": 200,
-    "eval_batches": 20,
-    "learning_rate": 0.0003,
+    "eval_batches": 8,
+    "learning_rate": 0.0002,
     "weight_decay": 0.1,
     "grad_clip": 1,
     "checkpoint_dir": "checkpoints"
@@ -35,5 +36,9 @@
     "max_new_tokens": 120,
     "temperature": 0.8,
     "top_k": 40
+  },
+  "tokenizer": {
+    "vocab_size": 1024,
+    "min_frequency": 2
   }
 }
