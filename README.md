@@ -24,6 +24,12 @@ This is a research baseline, not a capable general-purpose assistant yet. The in
 
 These documents describe intended behavior. **They are not an enforced safety filter.** The current training code performs next-byte language modeling; it does not implement instruction fine-tuning, moderation, or policy enforcement. A production assistant needs a separately implemented and tested input/output safety layer, plus a much larger, lawfully sourced dataset.
 
+## Baseline moderation
+
+Generation now checks prompts and generated text with bilingual phrase rules in `balizen/safety.py`. Tests are in `tests/test_safety.py`, and GitHub Actions runs the test suite on pushes and pull requests.
+
+This gate is intentionally limited: phrase matching can miss reworded requests and can incorrectly flag benign text. It is not a semantic classifier and must not be relied on as the only safety control. Do not expose this prototype as an unsupervised public assistant. Improve it with a separately evaluated moderation component and adversarial tests before broader use.
+
 ## Requirements
 
 - Python 3.10+
