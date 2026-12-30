@@ -17,6 +17,21 @@ The repository starts with a small decoder-only Transformer. It does not load pr
 
 This is a research baseline, not a capable general-purpose assistant yet. The included corpus is small and intended for pipeline tests and initial experiments. It is not sufficient to produce broad language competence or reliable instruction following.
 
+## Educational corpus
+
+The training configuration combines data/train.txt and data/subjects_ru_en.txt. The expanded original bilingual starter material introduces:
+
+- Russian and English grammar and language structure
+- Python, Rust, C++, and C# programming fundamentals
+- World history and historical source criticism
+- Cell biology, genetics, evolution, ecology, and physiology
+- Arithmetic, algebra, functions, probability, and mathematical reasoning
+- Plane and solid geometry
+- Mechanics, energy, thermodynamics, waves, optics, and electricity
+- Scientific method and study skills
+
+This is a compact introductory corpus, not a complete course, textbook, encyclopedia, or authoritative reference. It does not cover every topic, exception, historical debate, theorem, API, or scientific result. Verify important facts against current textbooks and authoritative sources. The material was written for this repository and does not intentionally reproduce third-party textbook passages. Check licenses and record sources before adding external material. Keep validation data separate from training data.
+
 ## Behavior and safety
 
 - [Conversation behavior rules](docs/BEHAVIOR.md)
