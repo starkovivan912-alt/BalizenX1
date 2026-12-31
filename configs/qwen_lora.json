@@ -1,0 +1,32 @@
+{
+  "seed": 42,
+  "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+  "data": {
+    "train_path": [
+      "data/processed/dolly/train.jsonl",
+      "data/dialogues_ru_en.jsonl"
+    ],
+    "validation_path": "data/processed/dolly/validation.jsonl"
+  },
+  "training": {
+    "output_dir": "checkpoints/balizen-qwen-lora",
+    "max_seq_length": 1024,
+    "epochs": 2,
+    "batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.03,
+    "max_grad_norm": 1.0,
+    "logging_steps": 20,
+    "eval_steps": 100,
+    "save_steps": 100,
+    "max_steps": -1
+  },
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  }
+}
