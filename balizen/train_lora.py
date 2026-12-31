@@ -171,7 +171,7 @@ def main() -> None:
         model_name, torch_dtype=dtype, low_cpu_mem_usage=True
     )
     model.config.use_cache = False
-    model.gradient_checkpointing_enable()
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model = get_peft_model(
         model,
         LoraConfig(
@@ -200,7 +200,7 @@ def main() -> None:
     scheduler = get_linear_schedule_with_warmup(
         optimizer, num_warmup_steps=warmup_steps, num_training_steps=total_steps
     )
-    scaler = torch.amp.GradScaler("cuda", enabled=use_cuda)
+    scaler = torch.cuda.amp.GradScaler(enabled=use_cuda)
     output_dir = Path(train_cfg["output_dir"])
     output_dir.mkdir(parents=True, exist_ok=True)
     best_loss = float("inf")
@@ -217,6 +217,7 @@ def main() -> None:
 
     running_loss = 0.0
     micro_steps = 0
+    pending_micro_steps = 0
     stop = False
     for epoch in range(epochs):
         for batch_index, batch in enumerate(train_loader):
@@ -227,8 +228,9 @@ def main() -> None:
             scaler.scale(scaled_loss).backward()
             running_loss += float(loss.detach().item())
             micro_steps += 1
+            pending_micro_steps += 1
             last_batch = batch_index + 1 == len(train_loader)
-            if micro_steps % accumulation == 0 or last_batch:
+            if pending_micro_steps >= accumulation or last_batch:
                 scaler.unscale_(optimizer)
                 torch.nn.utils.clip_grad_norm_(
                     (p for p in model.parameters() if p.requires_grad),
@@ -238,6 +240,7 @@ def main() -> None:
                 scaler.update()
                 optimizer.zero_grad(set_to_none=True)
                 scheduler.step()
+                pending_micro_steps = 0
                 global_step += 1
                 if global_step % logging_steps == 0:
                     print(
