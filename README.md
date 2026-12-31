@@ -1,105 +1,77 @@
-# BalizenX1
+# BalizenX1 / Balizen AI
 
-BalizenX1 is an experimental Russian/English language-model research project built from scratch with PyTorch. It uses a small decoder-only Transformer and does not load pretrained model weights.
+BalizenX1 is an experimental language-model project. The current recommended path is to adapt a pretrained Qwen model with PEFT LoRA instead of training a small Transformer from random initialization.
 
-## Current architecture
+## Recommended architecture
 
-- Byte-level BPE tokenizer trained only on the training corpus; UTF-8 bytes remain available as fallback tokens.
-- Configured vocabulary target: 1,024 tokens (the final vocabulary can be smaller if the corpus does not contain enough repeated pairs).
-- Transformer context window: 1,024 BPE tokens.
-- Instruction-style dialogue training with response-only loss masking: prompt tokens are context, while loss is applied to assistant response tokens.
-- Training alternates ordinary language-model batches and dialogue batches.
-- Checkpoints include the exact tokenizer merge table so inference uses the same vocabulary.
-- Best validation checkpoint is saved as `checkpoints/best.pt`; latest checkpoint is saved as `checkpoints/latest.pt`.
+- Base model: `Qwen/Qwen2.5-0.5B-Instruct`
+- Fine-tuning: Hugging Face Transformers + PEFT LoRA
+- Dataset pipeline: JSONL prompt/response examples
+- Training environment: Google Colab GPU
+- Adapter output: `checkpoints/balizen-qwen-lora/`
 
-This remains a small experimental model, not a capable general-purpose assistant. A 1,024-token context window is not the same as long-term memory. The model can still produce incoherent or incorrect responses.
-
-## Training corpus
-
-The training configuration uses the original educational text, practice solutions, extended subject notes, and `data/dialogues_ru_en.jsonl`.
-
-The dialogue file currently contains 133 hand-authored Russian and English instruction/answer examples across programming, mathematics, science, software engineering, and general assistant behavior. This is a starter set, not a large-scale dialogue corpus. Repetition or template-generated examples should not be mistaken for genuine diversity.
-
-Validation files remain separate:
-- `data/val.txt`
-- `data/validation_subjects_ru_en.txt`
-- `data/validation_dialogues_ru_en.jsonl`
-
-Do not put validation data into the training list. The dialogue validation file contains 20 held-out examples. During training, the trainer reports its response-only dialogue loss and uses that metric to select `best.pt`; ordinary text validation loss is reported separately. Both validation sets are still small and should be expanded with independently authored examples before drawing strong conclusions about generalization.
+The base model already has general language capabilities. LoRA learns a smaller set of additional parameters for Balizen's response style and task distribution. It does not train a new foundation model from scratch and does not guarantee that the model learns every example or becomes factually reliable.
 
 ## Install
 
-- Python 3.10+
-- PyTorch 2.2+
-- Optional CUDA-compatible PyTorch build
+Python 3.10+ is recommended.
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-## Train from scratch
+## Google Colab
 
-```bash
-python -m balizen.train --config configs/base.json
+Select a GPU runtime, then run:
+
+```python
+!git clone https://github.com/starkovivan912-alt/BalizenX1.git
+%cd BalizenX1
+!python -m pip install -r requirements.txt
+!python -m balizen.prepare_dolly
+!python -m balizen.train_lora --config configs/qwen_lora.json
 ```
 
-The tokenizer is learned from the training corpus at the beginning of each run. Training from scratch is required because the old byte-tokenizer checkpoints are incompatible with the new BPE vocabulary and 1,024-token context.
+The Dolly source file must exist at `data/raw/databricks-dolly-15k.jsonl`. It is tracked in this repository. The preparation script creates the train and validation JSONL files under `data/processed/dolly/`.
 
-The default configuration uses batch size 4, 3,000 steps, and a 1,024-token context. Memory use depends on the GPU and PyTorch build. If CUDA runs out of memory, reduce `training.batch_size` to 2 or 1; keep the context at 1,024 unless you intentionally want to change the architecture.
+The configuration also includes `data/dialogues_ru_en.jsonl` as additional training data. Validation is taken from the held-out Dolly split. Do not add validation examples to the training paths.
 
-## Console chat
+## Run Balizen AI
 
 After training:
 
 ```bash
-python -m balizen.chat --checkpoint checkpoints/best.pt
+!python -m balizen.chat_hf
 ```
 
-In Google Colab:
-
-```python
-%cd /content/BalizenX1
-!git pull origin main
-!python -m pip install -r requirements.txt
-!python -m balizen.train --config configs/base.json
-```
-
-When training finishes, launch the chat in a new cell:
-
-```python
-!python -m balizen.chat --checkpoint checkpoints/best.pt
-```
-
-Chat commands:
-- `/reset` — clear conversation history
-- `/help` — show help
-- `/exit` — quit
-
-The console chat keeps recent dialogue in the model's context window. It does not provide persistent memory across separate sessions.
-
-## Generate one completion
+To select another adapter directory:
 
 ```bash
-python -m balizen.generate --checkpoint checkpoints/best.pt --prompt "Explain a Python function."
+!python -m balizen.chat_hf --adapter checkpoints/balizen-qwen-lora/final
 ```
 
-## Safety and limitations
+The default chat command loads the Qwen base model and the best validation adapter. The adapter directory is not a standalone full model; keep the base model identifier available.
 
-The phrase-based moderation in `balizen/safety.py` is a limited baseline. It can miss paraphrases and produce false positives; it is not production-grade protection. Do not expose this prototype as an unsupervised public assistant.
+## Training configuration
 
-Instruction examples teach a response format but do not guarantee instruction following, factual accuracy, reasoning ability, or safe behavior. Evaluate the model with held-out questions, code tests, and human review. The corpus is original starter material; before adding external text, verify that its license permits the intended use and document its source.
+Edit `configs/qwen_lora.json` to change sequence length, epochs, batch size, learning rate, and LoRA rank. The initial settings are conservative for a Colab GPU. If CUDA runs out of memory, lower `batch_size` to 1 and/or `max_seq_length` to 768. Gradient accumulation controls the effective batch size without requiring all examples to fit in GPU memory simultaneously.
 
-## Project layout
+The trainer saves:
+- `best/` — adapter with the lowest measured validation loss;
+- `final/` — adapter from the final training step;
+- `step-N/` — periodic adapter snapshots;
+- `training_summary.json` — run metadata.
 
-```text
-balizen/       Transformer, BPE tokenizer, training, generation, console chat
-configs/       Model and training configuration
-data/          Educational corpus, dialogue examples, held-out validation text
-docs/          Behavior and safety specifications
-checkpoints/   Local checkpoints (not committed)
-tests/         Automated tests
-```
+Validation loss is a useful training signal, not proof of answer quality. Evaluate the resulting model on separate questions and programming tasks that were not included in training.
 
-## License
+## Legacy from-scratch experiment
 
-The source-code license, dataset terms, and model-weight terms must be decided separately before public distribution. No third-party model weights are used by this project.
+The earlier custom Transformer remains in `balizen/model.py`, `balizen/tokenizer.py`, `balizen/train.py`, and `balizen/chat.py`. It is retained for reproducibility, but it is no longer the recommended Balizen AI training path. Its checkpoints are incompatible with Qwen LoRA adapters.
+
+## Dataset and licensing
+
+The Dolly dataset has its own upstream terms. Review the source dataset license and attribution requirements before redistributing the dataset or a derivative. The code license does not automatically grant rights to third-party data or model weights. Qwen model terms must also be followed when distributing derivatives.
+
+## Limitations
+
+This is an experimental fine-tuning project. Small datasets can cause overfitting, and LoRA cannot compensate for poor or narrow training data. Do not expose the prototype as an unsupervised public assistant without appropriate evaluation, monitoring, and safety work.
